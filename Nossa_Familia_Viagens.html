@@ -455,6 +455,10 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .res{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--border);background:#fff;width:100%;text-align:left;margin-bottom:8px}
 .res.on{border-color:var(--ocean);background:#EAF6FB}
 .res svg.i{color:var(--gold);margin-top:1px}
+.res-tag{display:inline-block;margin:6px 6px 0 0;font-size:11.5px;font-weight:700;line-height:1.3;padding:3px 8px;border-radius:999px}
+.res-tag.ok{background:#E3F6EA;color:#17663A}
+.res-tag.adj{background:#FFF1D6;color:#7A4A00}
+.res-tag.far{background:#FDE7E4;color:#9E2A1B}
 .small-print{font-size:12px;color:var(--text2);line-height:1.45}
 .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--muted);padding:1px 6px;border-radius:6px}
 
@@ -774,7 +778,7 @@ return maplibregl$1;
 const CONFIG = {
   APP_ID: 'nossa-familia-viagens',
   SCHEMA: 1,
-  APP_VERSION: '1.2.0',
+  APP_VERSION: '1.2.1',
   RESEARCH_DATE: '2026-12-16',
   // Biblioteca do mapa: vai embutida neste arquivo; os CDNs abaixo só são usados se ela faltar
   MAPLIBRE: {
@@ -3312,12 +3316,17 @@ const Geo = (() => {
       const out = await photonSearch(q, opts).catch(() => { throw e; });
       Store.cacheSet(key, out, CONFIG.CACHE_TTL.geocode); return out;
     }
-    const out = (Array.isArray(d) ? d : []).map(e => ({
+    const out = (Array.isArray(d) ? d : []).map(nomMap).filter(hasCoord);
+    Store.cacheSet(key, out, CONFIG.CACHE_TTL.geocode); return out;
+  }
+  function nomMap(e) {
+    const a = e.address || {};
+    return {
       name: e.name || (e.display_name || '').split(',')[0], display: e.display_name, lat: +e.lat, lon: +e.lon,
       osm: e.osm_type && e.osm_id ? `${e.osm_type}/${e.osm_id}` : null, type: `${e.category || e.class}/${e.type}`,
-      address: fmtAddr(e.address), city: e.address && (e.address.city || e.address.town || e.address.village || e.address.municipality), raw: e.address || {}, provider: 'Nominatim'
-    })).filter(hasCoord);
-    Store.cacheSet(key, out, CONFIG.CACHE_TTL.geocode); return out;
+      address: fmtAddr(a), city: a.city || a.town || a.village || a.municipality, raw: a, provider: 'Nominatim',
+      road: a.road || a.pedestrian || a.footway || '', house: a.house_number || '', postcode: a.postcode || '', bairro: a.suburb || a.neighbourhood || a.quarter || ''
+    };
   }
   /* ---- Photon (alternativa ao Nominatim; GeoJSON) ---- */
   function photonMap(f) {
@@ -3327,7 +3336,8 @@ const Geo = (() => {
     const l2 = [city, p.state].filter(Boolean).join(' - ');
     const address = [[l1, bairro].filter(Boolean).join(' — '), l2].filter(Boolean).join(', ');
     const parts = [p.name, l1, bairro, city, p.state, p.country].filter(Boolean); const display = parts.filter((v, i) => parts.indexOf(v) === i).join(', ');
-    return { name: p.name || l1 || city || 'Local', display, lat: +c[1], lon: +c[0], osm, type: p.osm_key ? `${p.osm_key}/${p.osm_value}` : '', address, city, raw: p, provider: 'Photon' };
+    return { name: p.name || l1 || city || 'Local', display, lat: +c[1], lon: +c[0], osm, type: p.osm_key ? `${p.osm_key}/${p.osm_value}` : '', address, city, raw: p, provider: 'Photon',
+      road: p.street || (p.osm_key === 'highway' ? p.name || '' : ''), house: p.housenumber || '', postcode: p.postcode || '', bairro };
   }
   async function photonSearch(q, opts = {}) {
     const p = new URLSearchParams({ q, limit: String(opts.limit || 8) });
@@ -3359,6 +3369,158 @@ const Geo = (() => {
     const uf = (a['ISO3166-2-lvl4'] || '').replace(/^BR-/, '') || a.state || '';
     const l2 = [a.suburb || a.neighbourhood || a.quarter || '', city].filter(Boolean).join(', ') + (uf ? ' - ' + uf : '');
     return [l1, l2].filter(Boolean).join(' — ');
+  }
+  /* ---- Endereço do jeito que as pessoas escrevem (reserva, WhatsApp, Google/Apple Maps) ---- */
+  const toNum = s => parseFloat(String(s).replace(',', '.'));
+  const digits = v => String(v == null ? '' : v).replace(/\D/g, '');
+  function validLL(lat, lon) {
+    lat = +lat; lon = +lon;
+    return isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0) ? { lat: +lat.toFixed(7), lon: +lon.toFixed(7) } : null;
+  }
+  // Coordenadas coladas: "-20.6545, -40.4905" · "20,6545° S, 40,4905° O" · 20°39'16.2"S 40°29'25.8"W · links longos do Google/Apple Maps.
+  // Links curtos (maps.app.goo.gl, maps.apple/p) não trazem a posição: devolve { short: true }.
+  function parseCoords(text) {
+    let s = String(text || '').trim(); if (!s || s.length > 2000) return null;
+    if (/(maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\/p\/|apple\.co\/|g\.co\/kgs)/i.test(s)) return { short: true };
+    try { s = decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { }
+    let m;
+    if ((m = s.match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/))) return validLL(m[1], m[2]);
+    if (/^(https?:\/\/|geo:)/i.test(s)) {
+      if ((m = s.match(/(?:[?&](?:q|query|ll|sll|daddr|destination|center|coordinate|saddr|location)=|@|geo:)\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/i))) return validLL(m[1], m[2]);
+      return { link: true };
+    }
+    // graus com hemisfério: N/S (latitude) e L/E ou O/W (longitude)
+    const RX = /(\d{1,3}(?:[.,]\d+)?)\s*°\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*['′’]\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*(?:["″”]|['′’]{2})?)?)?\s*([NSLOEW])(?![a-zà-ú])/gi;
+    const RX2 = /(\d{1,3}[.,]\d{2,})\s*([NSLOEW])(?![a-zà-ú])/gi;
+    for (const rx of [RX, RX2]) {
+      let lat = null, lon = null, x;
+      while ((x = rx.exec(s))) {
+        const dms = rx === RX; const h = (dms ? x[4] : x[2]).toUpperCase();
+        let v = toNum(x[1]) + (dms && x[2] ? toNum(x[2]) / 60 : 0) + (dms && x[3] ? toNum(x[3]) / 3600 : 0);
+        if (h === 'S' || h === 'O' || h === 'W') v = -v;
+        if (h === 'N' || h === 'S') { if (lat == null) lat = v; } else if (lon == null) lon = v;
+      }
+      if (lat != null && lon != null) return validLL(lat, lon);
+    }
+    // números puros, com ponto ou vírgula decimal
+    const t = s.replace(/[()[\]]/g, ' ').trim();
+    if ((m = t.match(/^(-?\d{1,2}[.,]\d{3,})\s*(?:[,;]\s*|\s+)(-?\d{1,3}[.,]\d{3,})$/))) {
+      const a = toNum(m[1]), b = toNum(m[2]);
+      return Math.abs(a) > 90 && Math.abs(b) <= 90 ? validLL(b, a) : validLL(a, b);
+    }
+    return null;
+  }
+  // Separa o que o mapa não conhece (apto, bloco, nome do prédio, CEP) do que ele procura (rua, número, bairro, cidade).
+  const STREET_T = /^(rua|r|avenida|av|avda|travessa|tv|trav|alameda|al|estrada|estr|est|rodovia|rod|praça|praca|pç|pça|pca|largo|lgo|beco|ladeira|ld|via|vila|servidão|servidao|loteamento|lot|quadra|caminho)\.?$/i;
+  const B_ = '(^|[\\s,;\\-–—(/])', E_ = '(?=$|[\\s,;\\-–—)/.])';
+  const RX_UNIT = new RegExp(B_ + '(?:apto|apt|ap|apartamento|bloco|bl|torre|sala|sl|loja|lj|casa|cs|lote|lt|quadra|qd|unidade|und|un|box|conjunto|conj|cj|km|kitnet|kit|chal[eé]|bangal[oô]|su[ií]te)\\.?\\s*(?:n[º°o]\\.?\\s*)?(?:\\d+[a-z]?|[a-z]\\d*|[ivx]{1,4})' + E_, 'gi');
+  const RX_FLOOR = new RegExp(B_ + '\\d{1,3}\\s*[º°ªo]?\\s*andar' + E_, 'gi');
+  const RX_ALONE = new RegExp(B_ + '(?:cobertura|fundos|frente|t[eé]rreo|sobreloja|subsolo|s\\/\\s*n[º°o]?|sem n[uú]mero)' + E_, 'gi');
+  const RX_BLD = new RegExp(B_ + '((?:edif[ií]cio|ed|condom[ií]nio|cond|residencial|resid|pr[eé]dio|hotel|pousada|apart[\\s-]?hotel|flat|resort|hostel|albergue)\\.?\\s+[^,;\\-–—()/\\d\\s][^,;\\-–—()/]*)', 'i');
+  const RX_CEP = /(?:cep[:\s]*)?\b(\d{2})\.?(\d{3})[-\s.]?(\d{3})\b/i;
+  function parseAddress(text) {
+    let s = ' ' + String(text || '').replace(/\s+/g, ' ') + ' ', m, cep = '', building = '';
+    if ((m = s.match(RX_CEP))) { cep = m[1] + m[2] + '-' + m[3]; s = s.replace(m[0], ' '); }
+    if ((m = s.match(RX_BLD))) { building = m[2].trim().replace(/\s+/g, ' '); s = s.replace(m[2], ' '); }
+    s = s.replace(RX_FLOOR, '$1').replace(RX_UNIT, '$1').replace(RX_UNIT, '$1').replace(RX_ALONE, '$1');
+    s = s.replace(/(^|[\s,])(?:n[º°o]|n[uú]mero)\.?\s*(?=\d)/gi, '$1').replace(/(^|[\s,])(?:brasil|brazil)(?=$|[\s,.])/gi, '$1')
+      .replace(/\s+[-–—]\s+|\s*\/\s*/g, ', ').replace(/\s*,[\s,]*/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,.;-]+|[\s,.;-]+$/g, '');
+    const segs = s.split(/\s*,\s*/).filter(Boolean);
+    let si = segs.findIndex(x => STREET_T.test(x.split(/\s+/)[0]));
+    if (si < 0) si = segs.findIndex(x => /[a-zà-ú]{2}/i.test(x));
+    let street = si >= 0 ? segs[si] : '', number = '';
+    if (si >= 0) {
+      const nx = segs[si + 1];
+      if (nx && /^\d{1,5}[a-z]?$/i.test(nx)) number = nx;
+      else if ((m = street.match(/^(.*[a-zà-ú.]\s+)(\d{1,5}[a-z]?)(\s.*)?$/i))) {
+        const st = m[1].trim(), words = st.split(/\s+/);
+        if (words.length >= 2 || !STREET_T.test(words[0])) { number = m[2]; street = st; }
+      }
+    }
+    return { query: s, street, number, cep, building, letters: (s.match(/[a-zà-ú]/gi) || []).length };
+  }
+  async function nomQuery(q, o) {
+    const key = 'nom2:' + q.toLowerCase() + ':' + (o.viewbox || '') + ':' + (o.bounded ? 1 : 0) + ':' + (o.countrycodes || '');
+    const hit = Store.cacheGet(key); if (hit) return hit;
+    await nominatimThrottle();
+    const p = new URLSearchParams({ q, format: 'jsonv2', addressdetails: '1', limit: '6', 'accept-language': 'pt-BR' });
+    if (o.viewbox) { p.set('viewbox', o.viewbox); if (o.bounded) p.set('bounded', '1'); }
+    if (o.countrycodes) p.set('countrycodes', o.countrycodes);
+    let d;
+    try { d = await fetchJSON(`${CONFIG.NOMINATIM}/search?${p}`); }
+    catch (e) { // falha passageira (limite de uso, rede): espera e tenta mais uma vez
+      if (/Tempo esgotado|bloqueado|sem internet/i.test(e.message)) throw e;
+      await new Promise(r => setTimeout(r, 1800)); lastNominatim = Date.now(); d = await fetchJSON(`${CONFIG.NOMINATIM}/search?${p}`);
+    }
+    const out = (Array.isArray(d) ? d : []).map(nomMap).filter(hasCoord);
+    Store.cacheSet(key, out, out.length ? CONFIG.CACHE_TTL.geocode : 1); return out;
+  }
+  async function photonQuery(q, c) { // Photon tolera erros de digitação
+    const key = 'pho2:' + q.toLowerCase() + ':' + (c ? rk(c.lat) + ',' + rk(c.lon) : '');
+    const hit = Store.cacheGet(key); if (hit) return hit;
+    const p = new URLSearchParams({ q, limit: '6' });
+    if (c) { p.set('lat', c.lat.toFixed(5)); p.set('lon', c.lon.toFixed(5)); p.set('bbox', [c.lon - 0.3, c.lat - 0.25, c.lon + 0.3, c.lat + 0.25].map(x => x.toFixed(4)).join(',')); }
+    const d = await fetchJSON(`${CONFIG.PHOTON}/api/?${p}`);
+    const out = ((d && d.features) || []).map(photonMap).filter(hasCoord);
+    Store.cacheSet(key, out, out.length ? CONFIG.CACHE_TTL.geocode : 1); return out;
+  }
+  const POI_T = /^(amenity|shop|tourism|leisure|building|office|craft|healthcare|aeroway|railway|historic|man_made|club|emergency)\//;
+  // Busca tolerante: tenta do jeito que está escrito, pelo nome do prédio, só a rua, pelo CEP, busca aproximada e área maior.
+  // Resultado: kind 'results' | 'none' | 'coords' | 'short' | 'link'. Cada resultado tem kind 'exact' | 'place' | 'street' | 'area'.
+  async function findAddress(text, ctx = {}) {
+    const raw = cleanStr(text, 300); const c = hasCoord(ctx.center) ? ctx.center : null;
+    const co = parseCoords(raw);
+    if (co && (co.short || co.link)) return { kind: co.short ? 'short' : 'link', results: [] };
+    if (co) {
+      let pt = co;
+      if (c && haversine(c, pt) > 300000) { const sw = validLL(pt.lon, pt.lat); if (sw && haversine(c, sw) < 300000) pt = sw; }
+      return { kind: 'coords', point: pt, km: c ? haversine(c, pt) / 1000 : null, results: [] };
+    }
+    const a = parseAddress(raw); const step = typeof ctx.onStep === 'function' ? ctx.onStep : () => {};
+    const near = c ? { viewbox: [c.lon - 0.3, c.lat + 0.25, c.lon + 0.3, c.lat - 0.25].map(x => x.toFixed(4)).join(','), bounded: true } : { countrycodes: 'br' };
+    let nomErr = null, nomOk = false, phoErr = null, usedPhoton = false; const all = [], maxM = (ctx.maxKm || 80) * 1000;
+    // prédio achado pelo nome só vale se estiver na mesma rua, no mesmo CEP ou (sem rua digitada) a até 10 km
+    const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const core = norm(a.street).replace(/^(rua|r|avenida|av|avda|travessa|tv|trav|alameda|al|estrada|estr|est|rodovia|rod|praca|pc|pca|largo|lgo|beco|ladeira|ld|via|vila)\.?\s+/, '');
+    const nameOk = r => (a.cep && digits(r.postcode) === digits(a.cep)) || (core && r.road && norm(r.road).includes(core)) || (!a.street && (!c || haversine(c, r) <= 10000));
+    const add = (list, tag) => { (c ? list.filter(r => haversine(c, r) <= maxM) : list).filter(r => tag !== 'name' || nameOk(r)).forEach(r => { r.tag = tag; all.push(r); }); };
+    const run = async (q, o, tag, msg) => {
+      q = cleanStr(q, 200); if (q.replace(/[^a-zà-ú0-9]/gi, '').length < 3) return;
+      step(msg); let list = [];
+      if (!nomErr) { try { list = await nomQuery(q, o); nomOk = true; } catch (e) { nomErr = e; } }
+      if (nomErr) { try { list = await photonQuery(q, c); usedPhoton = true; } catch (e) { phoErr = e; list = []; } }
+      add(list, tag);
+    };
+    if (a.letters >= 3) await run(a.query, near, 'full', 'Procurando o endereço…');
+    if (a.building) await run(a.building, near, 'name', 'Procurando pelo nome do prédio…');
+    if (!all.length && a.street && a.number) await run(a.street, near, 'street', 'Procurando só a rua…');
+    if (!all.length && a.cep) await run(a.cep, near, 'cep', 'Procurando pelo CEP…');
+    if (!all.length && !nomErr && a.letters >= 3) { step('Procurando com busca aproximada…'); try { add(await photonQuery(a.query, c), 'fuzzy'); usedPhoton = true; } catch (e) { phoErr = e; } }
+    if (!all.length && ctx.wide && c && !nomErr && a.letters >= 3) await run(a.query, { countrycodes: 'br' }, 'wide', 'Procurando numa área maior…');
+    if (!all.length && nomErr && !nomOk && phoErr) throw nomErr; // nenhum serviço respondeu
+    const num = digits(a.number);
+    all.forEach(r => {
+      const h = digits(r.house), street = /^highway\//.test(r.type || ''), area = /^(place|boundary)\//.test(r.type || '') && !/^place\/(house|building)/.test(r.type || '');
+      r.cepOk = !!(a.cep && r.postcode && digits(r.postcode) === digits(a.cep));
+      r.km = c ? haversine(c, r) / 1000 : null;
+      r.kind = h && num && h === num ? 'exact'
+        : r.tag === 'name' && !street && !area ? 'place'
+        : h && !num ? 'exact'
+        : street || (r.road && !h && !POI_T.test(r.type || '')) ? 'street'
+        : POI_T.test(r.type || '') && !h ? 'place'
+        : h ? 'street' : 'area';
+    });
+    const rank = r => ({ exact: 0, place: 1, street: 2, area: 3 })[r.kind] - (r.cepOk ? 0.5 : 0);
+    all.sort((x, y) => rank(x) - rank(y) || (x.km || 0) - (y.km || 0));
+    const seen = new Set(), res = [];
+    for (const r of all) {
+      const k = r.osm || r.lat.toFixed(4) + ',' + r.lon.toFixed(4);
+      const k2 = r.kind === 'street' ? ['st', (r.road || r.name || '').toLowerCase(), digits(r.postcode), (r.bairro || '').toLowerCase()].join(':') : '';
+      if (seen.has(k) || (k2 && seen.has(k2))) continue;
+      seen.add(k); if (k2) seen.add(k2); res.push(r);
+      if (res.length >= 6) break;
+    }
+    return { kind: res.length ? 'results' : 'none', results: res, parsed: a, provider: usedPhoton ? 'Photon' : 'Nominatim', warn: !res.length && nomErr ? nomErr.message : null };
   }
   /* ---- Rotas pela rede de ruas (OSRM — servidores FOSSGIS) ---- */
   async function table(profile, origin, dests) {
@@ -3461,7 +3623,7 @@ nwr["tourism"~"^(attraction|viewpoint|museum)$"]${b};
       sources: [{ label: `OpenStreetMap — registro ${typ} ${e.id}`, url }], verifiedAt: iso(new Date()), origin: 'osm-auto'
     };
   }
-  return { fetchJSON, search, reverse, table, route, isochrone, overpass, overpassQuery };
+  return { fetchJSON, search, findAddress, parseAddress, parseCoords, validLL, reverse, table, route, isochrone, overpass, overpassQuery };
 })();
 
 /* ---- 06-map.js ---- */
@@ -3887,21 +4049,27 @@ const MapView = (() => {
     setInterval(() => { if (me.mk && me.watch != null) me.mk.getElement().classList.toggle('stale', Date.now() - me.ts > 60000); }, 15000);
   }
   /* ---------- marcar no mapa ---------- */
-  function pick(title, cb, start) {
+  // Marcar no mapa: alfinete fixo no centro; o mapa fica de cima (sem inclinação) para acertar o prédio.
+  // opts: { zoom, hint } — hint substitui a instrução padrão (ex.: "O número 1500 não está no mapa…").
+  function pick(title, cb, start, opts = {}) {
     if (!map) { UI.toast('O mapa não está disponível para marcar a localização.', 'err'); return; }
     stopSpin(); unfollow(); Nav.go('explorar');
     if (typeof Explore !== 'undefined') Explore.hideDrawer(true);
     map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
-    if (start && hasCoord(start)) map.jumpTo({ center: [start.lon, start.lat], zoom: Math.max(map.getZoom(), 16.5) });
+    const cam = { pitch: 0, bearing: 0 };
+    if (start && hasCoord(start)) { cam.center = [start.lon, start.lat]; cam.zoom = opts.zoom || Math.max(map.getZoom(), 16.5); }
+    map.jumpTo(cam);
     const scr = $('#scr-explorar');
+    $$('.pick-pin, .pick-bar', scr).forEach(x => x.remove());
     const pin = document.createElement('div'); pin.className = 'pick-pin'; pin.innerHTML = `<div class="pp">${icon('house')}</div><div class="shadow"></div>`;
     const bar = document.createElement('div'); bar.className = 'pick-bar';
-    bar.innerHTML = `<div class="t-card" style="font-size:16.5px">${esc(title)}</div><div class="t-sec" style="margin:2px 0 12px">Arraste o mapa até o alfinete ficar sobre o local exato.</div><div class="btn-row"><button class="btn btn-secondary" data-r="0">Cancelar</button><button class="btn btn-primary" data-r="1">${icon('check')}Confirmar local</button></div>`;
+    bar.innerHTML = `<div class="t-card" style="font-size:16.5px">${esc(title)}</div><div class="t-sec" style="margin:2px 0 12px">${esc(opts.hint || 'Arraste o mapa até o alfinete ficar sobre o local exato.')}</div><div class="btn-row"><button class="btn btn-secondary" data-r="0">Cancelar</button><button class="btn btn-primary" data-r="1">${icon('check')}Confirmar local</button></div>`;
     scr.appendChild(pin); scr.appendChild(bar); $('#map-ctrls').classList.add('away');
     bar.addEventListener('click', e => {
       const b = e.target.closest('[data-r]'); if (!b) return;
       const c = map.getCenter(); pin.remove(); bar.remove(); $('#map-ctrls').classList.remove('away');
       if (typeof Explore !== 'undefined') Explore.hideDrawer(false);
+      if (is3d) map.easeTo({ pitch: 58, duration: 600 });
       cb(b.dataset.r === '1' ? { lat: +c.lat.toFixed(7), lon: +c.lng.toFixed(7) } : null);
     });
   }
@@ -4442,11 +4610,12 @@ const Explore = (() => {
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(tm); local(); geoSearch(); } });
       async function geoSearch() {
         const q = inp.value.trim(); if (q.length < 3) return UI.toast('Digite ao menos 3 letras.', 'warn');
-        const box = sh.querySelector('#geo-res') || out; box.innerHTML = `<div class="loading-line"><span class="spin"></span>Buscando no OpenStreetMap…</div>`;
+        const box = sh.querySelector('#geo-res') || out; box.innerHTML = `<div class="loading-line"><span class="spin"></span><span class="gs-step">Buscando no OpenStreetMap…</span></div>`;
         try {
-          const c = t.center || Model.origin(); const vb = c ? `${c.lon - 0.25},${c.lat + 0.2},${c.lon + 0.25},${c.lat - 0.2}` : null;
-          const res = await Geo.search(q, { viewbox: vb, limit: 8 });
-          box.innerHTML = res.length ? `<div class="t-meta" style="margin:16px 4px 8px">Resultados do OpenStreetMap${res[0].provider === 'Photon' ? ' (via Photon)' : ''}</div>` + res.map((r, i) => `<button class="res" data-ri="${i}">${icon('map-pin')}<div><div class="li-title">${esc(r.name)}</div><div class="li-sub">${esc(r.display)}</div></div></button>`).join('') : UI.empty('search', 'Nada encontrado no OpenStreetMap.');
+          const R = await Geo.findAddress(q, Object.assign(addrCtx(), { wide: true, maxKm: 400, onStep: m => { const el = box.querySelector('.gs-step'); if (el) el.textContent = m; } }));
+          const res = R.kind === 'coords' ? [{ name: 'Ponto pelas coordenadas', display: `${R.point.lat.toFixed(5)}, ${R.point.lon.toFixed(5)}`, address: '', lat: R.point.lat, lon: R.point.lon, kind: 'coords', provider: 'coordenadas' }] : R.results;
+          box.innerHTML = res.length ? `<div class="t-meta" style="margin:16px 4px 8px">Resultados do OpenStreetMap${R.provider === 'Photon' ? ' (via Photon)' : ''}</div>` + res.map((r, i) => `<button class="res" data-ri="${i}">${icon(r.kind === 'coords' ? 'crosshair' : 'map-pin')}<div><div class="li-title">${esc(r.name)}</div><div class="li-sub">${esc(r.display)}</div>${r.km > 20 ? `<div class="res-tag far">a ${esc(fmtDist(r.km * 1000))} de ${esc(t.destination || 'destino')}</div>` : ''}</div></button>`).join('')
+            : R.kind === 'short' || R.kind === 'link' ? `<div class="banner info" style="margin-top:12px">${icon('info')}<div>${esc(SHORT_LINK_MSG)}</div></div>` : UI.empty('search', 'Nada encontrado no OpenStreetMap.');
           box._res = res;
         } catch (e) { box.innerHTML = `<div class="banner info" style="margin-top:12px">${icon('wifi-off')}<div>Busca indisponível: ${esc(e.message)}</div></div>`; }
       }
@@ -4471,7 +4640,7 @@ const Explore = (() => {
       onMount: sh => {
         sh.querySelector('#gr-dir').onclick = () => UI.openExternal(`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}&travelmode=walking`);
         if (ro) return;
-        sh.querySelector('#gr-home').onclick = () => { UI.closeSheet(); setLodging({ lat: r.lat, lon: r.lon, address: r.address || r.display, source: r.osm ? 'https://www.openstreetmap.org/' + r.osm : 'Nominatim', how: 'busca de endereço (OpenStreetMap)' }); };
+        sh.querySelector('#gr-home').onclick = () => { UI.closeSheet(); MapView.clearTemp(); confirmLodgingOnMap(r.kind ? r : Object.assign({ kind: 'place' }, r), {}); };
         sh.querySelector('#gr-save').onclick = () => {
           const t = Model.trip(); const id = r.osm ? 'osm-' + r.osm.replace(/^(\w)\w*\//, '$1') : uid('usr');
           if (t.places.some(p => p.id === id)) { UI.closeSheet(); openPlace(id); return; }
@@ -4488,11 +4657,61 @@ const Explore = (() => {
     Model.touch(); MapView.setHome(); renderTop(); rstate.key = null; computeRoutes(true); loadIso(true); MapView.flyHome();
     UI.toast('Hospedagem definida', 'ok');
   }
-  function lodgingSetup(first) {
+  /* ---------- Busca de endereço da hospedagem (tolerante) ---------- */
+  const SHORT_LINK_MSG = 'Esse link é curto e não traz a posição. No Google Maps, toque e segure no prédio até aparecer um alfinete, copie os números que aparecem (ex.: -20.6545, -40.4905) e cole aqui.';
+  function addrCtx() { const t = Model.trip(); return { center: t.center || Model.origin(), city: t.destination || '' }; }
+  const isSure = r => r.kind === 'exact' || r.kind === 'place' || r.kind === 'coords';
+  function addrItemHTML(r, i, num, city) {
+    const tag = r.kind === 'exact' ? ['ok', 'Endereço encontrado'] : r.kind === 'place' ? ['ok', 'Local encontrado']
+      : r.kind === 'street' ? ['adj', num ? `Achei a rua · o nº ${num} não está no mapa` : 'Achei a rua']
+      : ['adj', /postcode/.test(r.type || '') ? 'Região do CEP' : 'Região aproximada'];
+    const title = r.kind === 'exact' && r.road && r.house ? `${r.road}, ${r.house}` : r.kind === 'street' ? (r.road || r.name) : r.name;
+    const sub = [[r.bairro, r.city].filter(Boolean).join(', '), r.postcode ? 'CEP ' + r.postcode : ''].filter(Boolean).join(' · ') || r.display;
+    const ic = r.kind === 'street' ? 'route' : r.kind === 'area' ? 'map-pinned' : 'map-pin';
+    return `<button class="res" data-i="${i}">${icon(ic)}<div><div class="li-title">${esc(title)}</div><div class="li-sub">${esc(sub)}</div><div class="res-tag ${tag[0]}">${esc(tag[1] + (r.cepOk ? ' · CEP confere' : ''))}</div>${r.km > 20 ? `<div class="res-tag far">a ${esc(fmtDist(r.km * 1000))} de ${esc(city)}</div>` : ''}</div></button>`;
+  }
+  function addrResultsHTML(R) {
+    const city = Model.trip().destination || 'destino';
+    const pickBtn = (label = 'Marcar no mapa') => `<button class="btn btn-outline btn-block" data-addr-pick="1" style="margin-top:6px">${icon('crosshair')}${esc(label)}</button>`;
+    if (R.kind === 'coords') return `<button class="res" data-coords="1">${icon('crosshair')}<div><div class="li-title">Ponto pelas coordenadas</div><div class="li-sub">${R.point.lat.toFixed(5)}, ${R.point.lon.toFixed(5)}</div><div class="res-tag ok">Coordenadas reconhecidas</div>${R.km > 20 ? `<div class="res-tag far">a ${esc(fmtDist(R.km * 1000))} de ${esc(city)}</div>` : ''}</div></button><div class="small-print" style="margin:2px 2px 8px">Toque para conferir o ponto no mapa.</div>`;
+    if (R.kind === 'short' || R.kind === 'link') return `<div class="banner info">${icon('info')}<div>${esc(R.kind === 'short' ? SHORT_LINK_MSG : SHORT_LINK_MSG.replace('Esse link é curto e não', 'Esse link não'))}</div></div>${pickBtn()}`;
+    if (R.kind === 'none') return `<div class="banner info">${icon('info')}<div><b>Não achei esse endereço no mapa.</b> Tente só a rua e o número (ex.: Avenida Oceânica, 1500), sem apartamento. Ou cole as coordenadas do Google Maps: toque e segure no prédio para ver.</div></div>${R.warn ? `<div class="small-print" style="margin:6px 2px 0">Uma das buscas não respondeu (${esc(R.warn)}). Tente de novo em instantes.</div>` : ''}${pickBtn()}`;
+    const num = R.parsed && R.parsed.number;
+    return R.results.map((r, i) => addrItemHTML(r, i, num, city)).join('')
+      + `<div class="small-print" style="margin:2px 2px 8px">Toque no resultado certo: o mapa abre no local para você conferir o prédio.${R.provider === 'Photon' ? ' Resultados via Photon (OpenStreetMap).' : ''}</div>${pickBtn('Não é nenhum desses? Marcar no mapa')}`;
+  }
+  // Abre o modo "marcar no mapa" já no ponto encontrado e salva a hospedagem ao confirmar.
+  function pickLodging(start, o = {}) {
+    MapView.pick(o.title || 'Marque o prédio', async pt => {
+      if (!pt) { if (o.q) lodgingSetup(false, { q: o.q }); else if (o.cancelMsg) UI.toast(o.cancelMsg, 'warn'); return; }
+      let address = o.address || '';
+      if (!address) { try { const r = await Geo.reverse(pt.lat, pt.lon); address = r ? r.address + ' (endereço aproximado — OSM)' : ''; } catch (e) { } }
+      setLodging({ lat: pt.lat, lon: pt.lon, address, source: o.source || 'Marcação manual no mapa', how: o.how || 'marcação no mapa', name: o.name || undefined });
+    }, start && hasCoord(start) ? start : Model.origin(), { zoom: o.zoom, hint: o.hint });
+  }
+  function confirmLodgingOnMap(r, ctx = {}) {
+    const p = ctx.parsed || {}, num = p.number, typed = ctx.typed || '';
+    const typedAddr = typed && (p.letters || 0) >= 3 && !Geo.parseCoords(typed) ? typed : '';
+    const sure = isSure(r);
+    const hint = r.kind === 'coords' ? 'O alfinete está nas coordenadas coladas. Confira se está sobre o prédio e toque em Confirmar.'
+      : sure ? 'O alfinete está no endereço encontrado. Se precisar, arraste o mapa e toque em Confirmar.'
+      : r.kind === 'street' ? (num ? `O número ${num} não está no mapa. Arraste o mapa até o alfinete ficar sobre o prédio e toque em Confirmar.` : 'Arraste o mapa até o alfinete ficar sobre o prédio e toque em Confirmar.')
+      : 'Esta é a região aproximada. Arraste o mapa até o alfinete ficar sobre o prédio e toque em Confirmar.';
+    pickLodging(r, {
+      title: r.kind === 'coords' ? 'Confira o ponto' : sure ? 'Confira o prédio' : (r.road || r.name || 'Ajuste o local') + (num && r.kind === 'street' ? ', ' + num : ''),
+      zoom: sure ? 18 : r.kind === 'street' ? 17.3 : 16, hint, q: typed || undefined, name: ctx.name,
+      address: typedAddr || (r.kind === 'coords' ? '' : r.address || r.display || ''),
+      source: r.kind === 'coords' ? 'Coordenadas informadas' : r.osm ? 'https://www.openstreetmap.org/' + r.osm : (r.provider || 'OpenStreetMap'),
+      how: r.kind === 'coords' ? 'coordenadas conferidas no mapa' : sure ? 'busca de endereço (OpenStreetMap) conferida no mapa' : 'busca de endereço + ajuste no mapa'
+    });
+  }
+  function lodgingSetup(first, opts = {}) {
     const t = Model.trip(); const L = t.lodging;
+    const q0 = opts.q != null ? opts.q : (L.address || '').replace(/ \(endereço aproximado — OSM\)$/, ''); const name0 = L.name || '';
     const body = `${first ? `<p class="t-sub" style="margin:0 0 14px">Para calcular distâncias reais, precisamos da localização exata do prédio. Enquanto isso, usamos um ponto <b>provisório</b> no centro da Praia do Morro.</p>` : ''}
       <div class="t-meta" style="margin:4px 2px 8px">1 · Pesquisar o endereço</div>
-      <div class="row"><input class="input" id="ls-q" placeholder="Ex.: Av. Beira Mar, 1000, Guarapari" value="${esc(L.address || '')}" enterkeyhint="search"><button class="btn btn-primary" id="ls-go" style="flex:none">${icon('search')}</button></div>
+      <div class="row"><input class="input" id="ls-q" placeholder="Ex.: Avenida Oceânica, 1500" value="${esc(q0)}" enterkeyhint="search" autocomplete="street-address"><button class="btn btn-primary" id="ls-go" style="flex:none" aria-label="Pesquisar">${icon('search')}</button></div>
+      <div class="small-print" style="margin:6px 2px 0">Pode colar o endereço da reserva (com apto, bloco, CEP) ou as coordenadas do Google Maps.</div>
       <div id="ls-res" style="margin-top:10px"></div>
       <div class="t-meta" style="margin:18px 2px 8px">2 · Inserir manualmente</div>
       <label class="field"><span>Nome do prédio (opcional)</span><input class="input" id="ls-name" maxlength="80" value="${esc(L.name || '')}" placeholder="Ex.: Edifício ..."></label>
@@ -4504,28 +4723,55 @@ const Explore = (() => {
     UI.openSheet({ title: 'Onde fica o prédio?', body, full: true, foot: first ? `<button class="btn btn-ghost" data-later>Agora não</button>` : '', onClose: () => { const s = Store.get(); if (!s.settings.onboarded) { s.settings.onboarded = true; Store.save(); } },
       onMount: sh => {
         const later = sh.querySelector('[data-later]'); if (later) later.onclick = () => UI.closeSheet();
+        const box = sh.querySelector('#ls-res'); let seq = 0;
         const go = async () => {
-          const q = sh.querySelector('#ls-q').value.trim(); const box = sh.querySelector('#ls-res'); if (q.length < 3) return UI.toast('Digite o endereço.', 'warn');
-          box.innerHTML = `<div class="loading-line"><span class="spin"></span>Pesquisando no OpenStreetMap…</div>`;
+          const q = sh.querySelector('#ls-q').value.trim(); if (q.length < 3) return UI.toast('Digite o endereço.', 'warn');
+          const my = ++seq; box._R = null;
+          box.innerHTML = `<div class="loading-line"><span class="spin"></span><span class="ls-step">Procurando o endereço…</span></div>`;
           try {
-            const c = t.center || Model.origin(); const vb = c ? `${c.lon - 0.2},${c.lat + 0.15},${c.lon + 0.2},${c.lat - 0.15}` : null;
-            const res = await Geo.search(q, { viewbox: vb, countrycodes: 'br', limit: 6 });
-            box.innerHTML = res.length ? res.map((r, i) => `<button class="res" data-i="${i}">${icon('map-pin')}<div><div class="li-title">${esc(r.name)}</div><div class="li-sub">${esc(r.display)}</div></div></button>`).join('') + `<div class="small-print">Escolha o resultado certo. Depois você pode ajustar no mapa.</div>` : `<div class="banner info">${icon('info')}<div>Endereço não encontrado. Tente sem o número, ou marque no mapa.</div></div>`;
-            box.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const r = res[+b.dataset.i]; UI.closeSheet(); setLodging({ lat: r.lat, lon: r.lon, address: r.address || r.display, source: r.osm ? 'https://www.openstreetmap.org/' + r.osm : 'Nominatim', how: 'busca de endereço (OpenStreetMap)', name: cleanStr(sh.querySelector('#ls-name').value, 80) || undefined }); };
-          } catch (e) { box.innerHTML = `<div class="banner info">${icon('wifi-off')}<div>Busca indisponível (${esc(e.message)}). Use as opções 2 ou 3.</div></div>`; }
+            const R = await Geo.findAddress(q, Object.assign(addrCtx(), { onStep: m => { const el = box.querySelector('.ls-step'); if (el && my === seq) el.textContent = m; } }));
+            if (my !== seq) return;
+            box._R = R; box._q = q; box.innerHTML = addrResultsHTML(R);
+          } catch (e) {
+            if (my !== seq) return;
+            box.innerHTML = `<div class="banner info">${icon('wifi-off')}<div>Busca indisponível (${esc(e.message)}). Marque no mapa ou use a opção 2.</div></div><button class="btn btn-outline btn-block" data-addr-pick="1" style="margin-top:6px">${icon('crosshair')}Marcar no mapa</button>`;
+          }
         };
+        box.addEventListener('click', e => {
+          const b = e.target.closest('[data-i],[data-coords],[data-addr-pick]'); if (!b) return;
+          const R = box._R, q = box._q || sh.querySelector('#ls-q').value.trim();
+          const typedName = cleanStr(sh.querySelector('#ls-name').value, 80), bld = (R && R.parsed && R.parsed.building) || '';
+          const name = bld && typedName === name0 ? bld : typedName || bld; // o prédio digitado na busca vale mais que o nome antigo não editado
+          UI.closeSheet();
+          if (b.dataset.addrPick != null) {
+            const best = R && R.results && R.results[0];
+            return pickLodging(best || Model.origin(), { q: q || undefined, name, zoom: best ? 17 : undefined, address: R && R.parsed && R.parsed.letters >= 3 ? q : '', hint: 'Arraste o mapa até o alfinete ficar sobre o prédio e toque em Confirmar.' });
+          }
+          if (b.dataset.coords != null) return confirmLodgingOnMap(Object.assign({ kind: 'coords' }, R.point), { typed: q, parsed: {}, name });
+          confirmLodgingOnMap(R.results[+b.dataset.i], { typed: q, parsed: R.parsed, name });
+        });
         sh.querySelector('#ls-go').onclick = go; sh.querySelector('#ls-q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-        sh.querySelector('#ls-manual').onclick = () => {
+        sh.querySelector('#ls-manual').onclick = async e => {
+          const btn = e.currentTarget; if (btn.disabled) return;
           const addr = cleanStr(sh.querySelector('#ls-addr').value, 200); const name = cleanStr(sh.querySelector('#ls-name').value, 80);
           if (addr.length < 5) { sh.querySelector('#ls-addr').classList.add('err'); return UI.toast('Informe o endereço.', 'err'); }
-          UI.closeSheet(); MapView.pick('Onde fica: ' + addr, pt => { if (!pt) { UI.toast('Endereço não salvo: falta marcar a posição.', 'warn'); return; } setLodging({ lat: pt.lat, lon: pt.lon, address: addr, source: 'Informado pelo administrador', how: 'endereço manual + marcação no mapa', name: name || undefined }); }, Model.origin());
+          const old = btn.innerHTML; btn.disabled = true; btn.classList.add("loading"); btn.innerHTML = `<span class="spin"></span>Procurando no mapa…`;
+          let start = Model.origin(), zoom, hint = 'Não achei esse endereço no mapa. Arraste o mapa até o alfinete ficar sobre o prédio e toque em Confirmar.', bld = '';
+          try {
+            const R = await Geo.findAddress(addr, addrCtx()); bld = (R.parsed && R.parsed.building) || '';
+            if (R.kind === 'coords') { start = R.point; zoom = 18; hint = 'O alfinete está nas coordenadas informadas. Confira e toque em Confirmar.'; }
+            else if (R.kind === 'results') {
+              const r = R.results[0], num = R.parsed.number; start = r; zoom = isSure(r) ? 18 : r.kind === 'street' ? 17.3 : 16;
+              hint = isSure(r) ? 'Achei o endereço no mapa. Confira o alfinete e toque em Confirmar.' : r.kind === 'street' ? `Achei a rua${num ? `; o número ${num} não está no mapa` : ''}. Arraste o mapa até o alfinete ficar sobre o prédio e toque em Confirmar.` : 'Achei a região aproximada. Arraste o mapa até o alfinete ficar sobre o prédio e toque em Confirmar.';
+            }
+          } catch (err) { /* sem busca: começa no ponto provisório */ }
+          btn.disabled = false; btn.classList.remove("loading"); btn.innerHTML = old;
+          if (!document.body.contains(btn)) return; // a folha foi fechada durante a busca
+          UI.closeSheet();
+          pickLodging(start, { title: 'Onde fica: ' + addr, zoom, hint, address: addr, source: 'Informado pelo administrador', how: 'endereço manual + marcação no mapa', name: bld && name === name0 ? bld : name || bld, cancelMsg: 'Endereço não salvo: falta marcar a posição.' });
         };
-        sh.querySelector('#ls-pick').onclick = () => {
-          UI.closeSheet(); MapView.pick('Marque o prédio', async pt => {
-            if (!pt) return; let address = ''; try { const r = await Geo.reverse(pt.lat, pt.lon); address = r ? r.address + ' (endereço aproximado — OSM)' : ''; } catch (e) { }
-            setLodging({ lat: pt.lat, lon: pt.lon, address, source: 'Marcação manual no mapa', how: 'marcação no mapa' });
-          }, Model.origin());
-        };
+        sh.querySelector('#ls-pick').onclick = () => { UI.closeSheet(); pickLodging(Model.origin(), {}); };
+        if (opts.q) go();
       } });
   }
   function lodgingInfo() {
@@ -4592,7 +4838,7 @@ const Explore = (() => {
     }
     computeRoutes();
   }
-  return { init, render, renderTop, renderCats, syncMap, snap, hideDrawer, openPlace, computeRoutes, mob, mobBadge, lodgingSetup, lodgingInfo, loadIso, editPlace, get RI() { return RI; }, resetRoutes() { rstate.key = null; } };
+  return { init, render, renderTop, renderCats, syncMap, snap, hideDrawer, openPlace, computeRoutes, mob, mobBadge, lodgingSetup, lodgingInfo, confirmLodgingOnMap, loadIso, editPlace, get RI() { return RI; }, resetRoutes() { rstate.key = null; } };
 })();
 
 /* ---- 09-agenda.js ---- */
@@ -5303,7 +5549,7 @@ const Viagens = (() => {
           if (st.step === 0) { const go = async () => { const q = box.querySelector('#wz-q').value.trim(); if (q.length < 3) return UI.toast('Digite o destino.', 'warn'); const rb = box.querySelector('#wz-res'); rb.innerHTML = `<div class="loading-line"><span class="spin"></span>Pesquisando…</div>`; try { const res = await Geo.search(q, { limit: 6 }); rb.innerHTML = res.length ? res.map((r, i) => `<button class="res" data-i="${i}">${icon('map-pin')}<div><div class="li-title">${esc(r.name)}</div><div class="li-sub">${esc(r.display)}</div></div></button>`).join('') : UI.empty('search', 'Nada encontrado.'); rb.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; st.dest = res[+b.dataset.i]; rb.querySelectorAll('.res').forEach(x => x.classList.toggle('on', x === b)); }; } catch (e) { rb.innerHTML = `<div class="banner info">${icon('wifi-off')}<div>Busca indisponível (${esc(e.message)}).</div></div>`; } }; box.querySelector('#wz-s').onclick = go; box.querySelector('#wz-q').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }
           if (st.step === 1) { const upd = () => { st.start = box.querySelector('#wz-start').value; st.end = box.querySelector('#wz-end').value; const s = pDate(st.start), e = pDate(st.end); box.querySelector('#wz-dur').textContent = s && e && e >= s ? `${daysDiff(s, e) + 1} dias e ${daysDiff(s, e)} noites` : ''; }; box.querySelector('#wz-start').onchange = upd; box.querySelector('#wz-end').onchange = upd; upd(); }
           if (st.step === 2) { box.querySelector('#wz-people').oninput = e => { const i = e.target.dataset.i; if (i != null) st.people[+i].name = e.target.value; }; box.querySelector('#wz-people').onclick = e => { const b = e.target.closest('[data-rmp]'); if (!b) return; st.people.splice(+b.dataset.rmp, 1); draw(); }; box.querySelector('#wz-addp').onclick = () => { st.people.push({ id: uid('p'), name: '' }); draw(); }; }
-          if (st.step === 3) { box.querySelector('#wz-pick').onchange = e => st.pickLater = e.target.checked; const go = async () => { const q = box.querySelector('#wz-lq').value.trim(); if (q.length < 3) return; const rb = box.querySelector('#wz-lres'); rb.innerHTML = `<div class="loading-line"><span class="spin"></span>Pesquisando…</div>`; try { const c = st.dest; const res = await Geo.search(q, { viewbox: `${c.lon - 0.3},${c.lat + 0.3},${c.lon + 0.3},${c.lat - 0.3}`, limit: 6 }); rb.innerHTML = res.length ? res.map((r, i) => `<button class="res" data-i="${i}">${icon('house')}<div><div class="li-title">${esc(r.name)}</div><div class="li-sub">${esc(r.display)}</div></div></button>`).join('') : UI.empty('search', 'Nada encontrado. Marque no mapa depois.'); rb.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; st.lodging = res[+b.dataset.i]; rb.querySelectorAll('.res').forEach(x => x.classList.toggle('on', x === b)); }; } catch (e) { rb.innerHTML = `<div class="banner info">${icon('wifi-off')}<div>Busca indisponível.</div></div>`; } }; box.querySelector('#wz-ls').onclick = go; }
+          if (st.step === 3) { box.querySelector('#wz-pick').onchange = e => st.pickLater = e.target.checked; const go = async () => { const q = box.querySelector('#wz-lq').value.trim(); if (q.length < 3) return; const rb = box.querySelector('#wz-lres'); rb.innerHTML = `<div class="loading-line"><span class="spin"></span>Pesquisando…</div>`; try { const c = st.dest; const R = await Geo.findAddress(q, { center: { lat: c.lat, lon: c.lon }, city: c.name }); const res = R.kind === 'coords' ? [{ name: 'Ponto pelas coordenadas', display: `${R.point.lat.toFixed(5)}, ${R.point.lon.toFixed(5)}`, address: '', lat: R.point.lat, lon: R.point.lon, kind: 'coords' }] : R.results; rb.innerHTML = res.length ? res.map((r, i) => `<button class="res" data-i="${i}">${icon('house')}<div><div class="li-title">${esc(r.kind === 'exact' && r.road && r.house ? r.road + ', ' + r.house : r.name)}</div><div class="li-sub">${esc(r.display)}</div>${r.kind === 'street' || r.kind === 'area' ? '<div class="res-tag adj">Aproximado: você confere o prédio no mapa ao criar a viagem</div>' : ''}</div></button>`).join('') : UI.empty('search', R.kind === 'short' || R.kind === 'link' ? 'Esse link não traz a posição. Cole as coordenadas ou marque no mapa depois.' : 'Nada encontrado. Marque no mapa depois.'); rb.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; st.lodging = res[+b.dataset.i]; st.lodgingQ = q; rb.querySelectorAll('.res').forEach(x => x.classList.toggle('on', x === b)); }; } catch (e) { rb.innerHTML = `<div class="banner info">${icon('wifi-off')}<div>Busca indisponível.</div></div>`; } }; box.querySelector('#wz-ls').onclick = go; }
           if (st.step === 4) { box.querySelector('#wz-name').oninput = e => st.name = e.target.value; box.querySelector('#wz-ovp').onchange = e => st.overpass = e.target.checked; }
         };
         back.onclick = () => { if (st.step) { st.step--; draw(); } };
@@ -5317,7 +5563,8 @@ const Viagens = (() => {
         const create = () => {
           const admin = st.people.find(p => p.admin) || st.people[0];
           const center = { lat: st.dest.lat, lon: st.dest.lon };
-          const L = st.lodging ? { label: 'Nossa hospedagem', name: st.lodging.name, address: st.lodging.address || st.lodging.display, lat: st.lodging.lat, lon: st.lodging.lon, status: 'CONFIGURADA', source: st.lodging.osm ? 'https://www.openstreetmap.org/' + st.lodging.osm : 'Nominatim', note: 'Definida pela busca de endereço (OpenStreetMap).' }
+          const approx = !!st.lodging && (st.lodging.kind === 'street' || st.lodging.kind === 'area');
+          const L = st.lodging ? { label: 'Nossa hospedagem', name: approx || st.lodging.kind === 'coords' ? '' : st.lodging.name, address: approx ? (st.lodgingQ || st.lodging.display) : st.lodging.kind === 'coords' ? '' : (st.lodging.address || st.lodging.display), lat: st.lodging.lat, lon: st.lodging.lon, status: approx ? 'PROVISORIA' : 'CONFIGURADA', source: st.lodging.osm ? 'https://www.openstreetmap.org/' + st.lodging.osm : 'Nominatim', note: approx ? 'Rua encontrada pela busca; falta conferir o prédio no mapa.' : 'Definida pela busca de endereço (OpenStreetMap).' }
             : { label: 'Nossa hospedagem', name: '', address: '', lat: center.lat, lon: center.lon, status: 'PROVISORIA', source: st.dest.osm ? 'https://www.openstreetmap.org/' + st.dest.osm : null, note: `Centro aproximado de ${st.dest.name} (OSM) — provisório.` };
           const t = Model.newTrip({ name: cleanStr(st.name || (st.dest.name + ' ' + st.start.slice(0, 4)), 80), destination: st.dest.name, region: '', country: st.dest.display.split(',').slice(-2).join(',').trim(), center, start: st.start, end: st.end,
             participants: st.people.map(p => ({ id: p.id, name: p.name, note: '' })), adminId: admin.id, lodging: L, places: [], events: [], origin: 'wizard' });
@@ -5326,7 +5573,8 @@ const Viagens = (() => {
           UI.closeSheet(); Share.afterSwitch(); Nav.go('explorar'); UI.toast('Viagem criada', 'ok');
           setTimeout(() => {
             if (st.overpass) { const b = document.querySelector('[data-act="overpass"]'); if (b) b.click(); }
-            if (st.pickLater || !st.lodging) setTimeout(() => Explore.lodgingSetup(true), st.overpass ? 1200 : 300);
+            if (approx && !st.pickLater) setTimeout(() => Explore.confirmLodgingOnMap(st.lodging, { typed: st.lodgingQ, parsed: Geo.parseAddress(st.lodgingQ || '') }), st.overpass ? 1200 : 300);
+            else if (st.pickLater || !st.lodging) setTimeout(() => Explore.lodgingSetup(true), st.overpass ? 1200 : 300);
           }, 900);
         };
         draw();
