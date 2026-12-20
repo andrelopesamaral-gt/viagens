@@ -36,6 +36,7 @@
     copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
     warn: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
     trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>', edit: '<path d="M4 20h4L20 8l-4-4L4 16z"/>',
+    chat: '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/>',
     check: '<path d="m5 12 5 5 9-10"/>', up: '<path d="M12 19V5M5 12l7-7 7 7"/>'
   };
   GP.ic = function (n, st) { return '<svg class="ico" viewBox="0 0 24 24"' + (st ? ' style="' + st + '"' : '') + '>' + (ICO[n] || '') + '</svg>'; };

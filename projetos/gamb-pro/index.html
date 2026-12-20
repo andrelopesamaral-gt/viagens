@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gamb· pro</title>
-<meta name="claude:search" content="Central de gestão de apostas esportivas: registra apostas, controla banca e caixa por casa, mostra análises com yield, ROI, acerto e drawdown, grade de jogos do dia e planner semanal de disciplina. Visual premium branco com azul e rosa, cards de casa em gradiente, animações suaves. Também chamado de planilha de apostas, bankroll tracker ou gestão de banca.">
+<meta name="claude:search" content="Central de gestão de apostas esportivas: registra apostas, controla banca e caixa por casa, mostra análises com yield, ROI, acerto e drawdown, grade de jogos do dia e planner semanal de disciplina. Visual premium branco com azul e rosa, cards de casa em gradiente, animações suaves. Tem raio-x que mostra quanto a banca vaza, placar de disciplina, pausa e limite de depósito, e planos pagos com teste grátis e ativação por código. Também chamado de planilha de apostas, bankroll tracker ou gestão de banca.">
 <style>
 @font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2')}
@@ -275,6 +275,49 @@ details.faq p{margin:8px 0 0;line-height:1.5}
 .rip{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.18;pointer-events:none;animation:rip .6s var(--e) forwards}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+/* ---------- v3: monetização, raio-x e disciplina ---------- */
+.pw-hero h3{font:600 24px/1.15 Outfit;letter-spacing:-.02em;margin:14px 0 8px}.pw-hero p{font-size:14.5px;line-height:1.5;margin:0}
+.pw-opts{display:grid;gap:8px;margin:4px 0 16px}
+.pw-o{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-align:left;padding:14px 16px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--ln);background:var(--card);transition:box-shadow .2s,background .2s}
+.pw-o span{font-weight:600}.pw-o b{grid-row:span 2;font:600 22px/1 Outfit;letter-spacing:-.02em;text-align:right}.pw-o b small{font-size:12px;color:var(--mut);font-weight:500;margin-left:2px}.pw-o em{font-style:normal;font-size:12.5px;color:var(--mut)}
+.pw-o.on{box-shadow:inset 0 0 0 2px var(--acc);background:var(--accs)}
+.btn.big{height:54px;font-size:16px}
+.pw-sub{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ck-sum{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-radius:18px;background:var(--s2);font-weight:500}.ck-sum b{font:600 24px/1 Outfit}.ck-sum small{font-size:13px;color:var(--mut);margin-left:2px}
+.ck-steps{list-style:none;counter-reset:ck;padding:0;margin:16px 0 8px;display:grid;gap:16px}
+.ck-steps li{counter-increment:ck;display:grid;gap:6px;padding-left:40px;position:relative}
+.ck-steps li::before{content:counter(ck);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:600;font-size:14px}
+.ck-steps li>span{font-size:13.5px;color:var(--mut);line-height:1.45}
+.ck-steps .btn{margin-top:4px;text-decoration:none}
+.ck-code{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:6px}.ck-code .inp{text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums}.ck-code .btn{height:48px}
+.ck-err{color:var(--neg);min-height:1em;margin:6px 0 0}
+.duo{display:grid;gap:14px;margin-bottom:18px;align-items:start}@media (min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.duo>.card{margin:0}
+.rx-h{display:flex;gap:12px;align-items:center}
+.rx-ic{width:44px;height:44px;border-radius:14px;background:var(--negs);color:var(--neg);display:flex;align-items:center;justify-content:center;flex:none}.rx-ic.ok{background:var(--poss);color:var(--pos)}
+.rx-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.rx-big .tn{font:600 32px/1 Outfit;letter-spacing:-.03em}
+.rx-list.blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.7}
+.rx-cta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--card);font-weight:600;font-size:14px}.rx-cta span{display:flex;align-items:center;gap:8px}
+.card.rx:not(.duo .card){margin-bottom:18px}
+.dsc-top{display:flex;gap:14px;align-items:center}.dsc-ring{width:72px;height:72px;flex:none;color:var(--ink)}
+.dsc .ct{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card.dsc:not(.duo .card){margin-bottom:18px}
+.banner.pz{background:var(--poss)}
+.plh-t{font:600 clamp(28px,5vw,44px)/1.05 Outfit;letter-spacing:-.035em;margin:14px 0 10px;max-width:620px}
+.plh-p{max-width:560px;color:rgba(255,255,255,.78);margin:0;line-height:1.5}
+.plg3{display:grid;gap:16px;margin-top:18px}@media (min-width:900px){.plg3{grid-template-columns:1fr 1.15fr 1fr;align-items:stretch}}
+.plc.vit{background:linear-gradient(160deg,var(--card) 55%,var(--brands))}
+.pltag.dk{background:var(--ink);color:var(--card)}
+.seg.mini{margin-top:12px}.seg.mini button{height:30px;font-size:12.5px}
+.tiltc{margin-top:18px;display:grid;gap:14px}
+.tilt-row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tilt-row>div{background:var(--s2);border-radius:16px;padding:14px;display:grid;gap:6px}.tilt-row b{font:600 24px/1 Outfit;letter-spacing:-.02em}
+.cmp{padding:0;overflow:hidden}
+.cmp-r{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr);font-size:14px}
+.cmp-r span{padding:11px 14px;border-top:1px solid var(--ln)}.cmp-r span+span{text-align:center;padding-inline:6px}
+.cmp-h span{font-weight:600;border-top:0}.cmp-r .mut{color:var(--mut)}.cmp-r .acc{color:var(--acc);font-weight:600}
+.lic-h{font:600 15px/1.2 Outfit;margin:20px 0 6px}
+.lic-new{margin-top:14px;padding:16px;border-radius:18px;background:var(--accs);display:grid;gap:10px}.lic-new b{font:600 24px/1 Outfit;letter-spacing:.04em}
 </style>
 <div id="splash" aria-hidden="true"><div class="glow"></div><span class="lk"><span class="mk"><svg viewBox="0 0 100 110"><circle class="ring" cx="50" cy="45" r="21.75"/><path class="bar mkr" d="M24 86.5L76.5 71.5V87L24 102z"/><circle class="dot mkd" cx="80" cy="18" r="7.2"/></svg></span><span class="txt">amb</span><span class="pr">pro</span></span></div>
 
@@ -335,6 +378,7 @@ textarea.inp{height:auto;padding:10px 12px;min-height:70px}
 <script src="js/views.js"></script>
 <script src="js/home.js"></script>
 <script src="js/plans.js"></script>
+<script src="js/disciplina.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>
