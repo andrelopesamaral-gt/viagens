@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T18:00:00Z",
+  "title": "Design System: gamb· pro",
+  "extensions": {
+    "colorMeta": {
+      "magenta-arbitro": {"role": "primary", "displayName": "Magenta do árbitro", "canonical": "#B8106B", "dark": "#FF5BA8"},
+      "green": {"role": "secondary", "displayName": "Green", "canonical": "#0A7340", "dark": "#3DD68C"},
+      "red": {"role": "secondary", "displayName": "Red", "canonical": "#C42A1C", "dark": "#FF6F61"},
+      "cartao-amarelo": {"role": "secondary", "displayName": "Cartão amarelo", "canonical": "#FFC400"},
+      "cartao-vermelho": {"role": "secondary", "displayName": "Cartão vermelho", "canonical": "#D9261C"},
+      "casca-uniforme": {"role": "neutral", "displayName": "Casca do uniforme", "canonical": "#15171A", "dark": "#060708"},
+      "giz": {"role": "neutral", "displayName": "Giz", "canonical": "#F1F2EE", "dark": "#0D0E10"},
+      "folha": {"role": "neutral", "displayName": "Folha", "canonical": "#FFFFFF", "dark": "#17191C"}
+    },
+    "typographyMeta": {
+      "placar": {"displayName": "Placar", "purpose": "G e R do dia, como numeração de camisa."},
+      "valor": {"displayName": "Valor", "purpose": "Banca total e valor que vazou no raio-x."},
+      "corpo": {"displayName": "Corpo", "purpose": "Texto corrido e linhas de lista."}
+    },
+    "shadows": [
+      {"name": "folha", "value": "inset 0 0 0 1px #DADDD5, 0 1px 2px rgba(21,23,26,.05)", "purpose": "Folhas brancas sobre o giz."},
+      {"name": "cartao", "value": "0 3px 6px -2px rgba(0,0,0,.35)", "purpose": "Cartão de alerta segurado na mão."},
+      {"name": "fab", "value": "0 10px 20px -8px rgba(184,16,107,.7), 0 0 0 5px #15171A", "purpose": "Botão central de nova aposta."},
+      {"name": "sheet", "value": "0 -12px 40px rgba(10,12,14,.28)", "purpose": "Folha que sobe de baixo."}
+    ],
+    "motion": [
+      {"name": "ease-out", "value": "cubic-bezier(.23,1,.32,1)"},
+      {"name": "cartao-mostra", "value": "420ms ease-out, 60ms entre cartões, uma vez por abertura do início", "purpose": "Gesto assinatura."},
+      {"name": "pressao", "value": "140ms"},
+      {"name": "sheet", "value": "260ms celular / 220ms desktop"}
+    ],
+    "rules": [
+      "Cartão amarelo e vermelho só como alerta.",
+      "Verde e vermelho só para resultado.",
+      "Magenta só para ação, seleção e pro.",
+      "Cor do texto do escudo escolhida pela luminância do fundo."
+    ],
+    "notCanonized": []
+  }
+}

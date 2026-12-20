@@ -52,8 +52,7 @@
     if (d.empty) h += '<div class="ch"><div><div class="ct">disciplina da semana</div><div class="cs">nenhuma aposta nos últimos 7 dias</div></div><span class="tag green">em dia</span></div>';
     else {
       var tone = d.score >= 80 ? 'green' : d.score >= 60 ? 'warn' : 'red', lab = d.score >= 80 ? 'no controle' : d.score >= 60 ? 'atenção' : 'perigo';
-      var R = 30, c = 2 * Math.PI * R;
-      h += '<div class="dsc-top"><svg class="dsc-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="' + R + '" fill="none" stroke="var(--s2)" stroke-width="8"/><circle cx="36" cy="36" r="' + R + '" fill="none" stroke="var(--' + (tone === 'green' ? 'pos' : tone === 'warn' ? 'warn' : 'neg') + ')" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * d.score / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 36 36)"/><text x="36" y="42" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">' + d.score + '</text></svg>';
+      h += '<div class="dsc-top"><span class="dsc-n ' + tone + '" aria-label="placar ' + d.score + ' de 100">' + d.score + '<small>de 100</small></span>';
       h += '<div><div class="ct">disciplina da semana <span class="tag ' + tone + '">' + lab + '</span></div><div class="cs" style="margin-top:4px">' + esc(d.tip) + '</div></div></div>';
     }
     if (lim) { var p = Math.min(100, dep / lim * 100); h += '<div class="sm" style="margin-top:12px;display:flex;justify-content:space-between"><span>depósitos do mês</span><span class="tn ' + (dep > lim ? 'neg' : '') + '">' + GP.money(dep) + ' de ' + GP.money(lim) + '</span></div><div class="bar' + (dep > lim ? ' br' : '') + '"><i style="width:' + p + '%"></i></div>'; }
@@ -61,14 +60,8 @@
   }
   function pauseBanner() { return '<div class="banner pz clk" data-act="pauseInfo">' + ic('shield') + '<span class="sp"><b>Pausa ativa:</b> faltam ' + fmtLeft(GP.pauseLeft()) + '. Registro de apostas novas travado até ' + esc(untilTxt()) + '.</span>' + ic('chev') + '</div>'; }
 
-  var homeOrig = GP.views.inicio;
-  GP.views.inicio = function () {
-    var out = homeOrig(), card = discCard(), dash = out.indexOf('<div class="dash">'), rx = out.indexOf('<div class="card rx');
-    if (rx >= 0 && dash > rx) out = out.slice(0, rx) + '<div class="duo">' + card + out.slice(rx, dash) + '</div>' + out.slice(dash);
-    else if (dash >= 0) out = out.slice(0, dash) + card + out.slice(dash);
-    if (GP.pauseLeft()) { var at = out.indexOf('<div class="duo">'); if (at < 0) at = out.indexOf('<div class="card dsc'); out = at >= 0 ? out.slice(0, at) + pauseBanner() + out.slice(at) : pauseBanner() + out; }
-    return out;
-  };
+  GP.discCard = discCard;
+  GP.pauseBanner = pauseBanner;
 
   /* ---------- folhas ---------- */
   function discSheet() {

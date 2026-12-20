@@ -86,6 +86,7 @@
     UI.pwFeat = feat;
     var f = FEAT[feat] || FEAT._, canTrial = !GP.trialUsed() && !GP.paid();
     var h = '<div class="pw-hero"><span class="lock" style="font-size:12px">' + ic('lock', 'width:12px;height:12px') + 'recurso pro</span><h3>' + esc(f[0]) + '</h3><p class="sm">' + esc(f[1]) + '</p></div>';
+    if (!feat || feat === '_' || feat === 'raiox' || feat === 'analiseFull') h += '<div class="pw-var"><span class="scr" aria-hidden="true">VAR</span><p><b>O raio-x é o VAR da sua banca.</b> No grátis o juiz marca a falta: você vê quanto vazou. No pro você vê o replay: em qual mercado, esporte e faixa de odd.</p></div>';
     h += priceBlock();
     h += canTrial ? '<button class="btn w big" type="button" data-act="pwTrial">testar 7 dias grátis</button><p class="sm" style="text-align:center;margin:8px 0 4px">sem cartão e sem compromisso: depois volta pro grátis sozinho</p>'
       : '<button class="btn w big" type="button" data-act="checkout">assinar o ' + esc(TIERS[UI.bill].n) + '</button>';
@@ -138,14 +139,15 @@
   };
   function raioxCard() {
     var r = GP.raiox(), pro = GP.isPro();
-    if (!r.ready) return '<div class="card rx rv"><div class="rx-h"><span class="rx-ic">' + ic('search') + '</span><div><div class="ct">raio-x da banca</div><div class="cs">liquide mais ' + r.need + (r.need === 1 ? ' aposta' : ' apostas') + ' e o app mostra onde o seu dinheiro escapa</div></div></div><div class="prog"><i style="width:' + Math.round((10 - r.need) * 10) + '%"></i></div></div>';
-    if (!r.leaks.length) return '<div class="card rx rv"><div class="rx-h"><span class="rx-ic ok">' + ic('check') + '</span><div><div class="ct">raio-x da banca</div><div class="cs">nenhum ponto fraco claro ' + esc(r.scope) + '. Segue o plano.</div></div></div></div>';
-    var h = '<div class="card rx rv' + (pro ? '' : ' clk') + '"' + (pro ? '' : ' data-act="pwOpen" data-f="raiox"') + '><div class="rx-h"><span class="rx-ic">' + ic('warn') + '</span><div><div class="ct">raio-x da banca</div><div class="cs">' + esc(r.scope) + ', em ' + r.n + ' apostas liquidadas</div></div></div>';
+    if (!r.ready) return '<div class="card rx rv"><div class="rx-h"><span class="rx-ic" aria-hidden="true">VAR</span><div><div class="ct">raio-x da banca</div><div class="cs">liquide mais ' + r.need + (r.need === 1 ? ' aposta' : ' apostas') + ' e o app mostra onde o seu dinheiro escapa</div></div></div><div class="prog"><i style="width:' + Math.round((10 - r.need) * 10) + '%"></i></div></div>';
+    if (!r.leaks.length) return '<div class="card rx rv"><div class="rx-h"><span class="rx-ic ok" aria-hidden="true">VAR</span><div><div class="ct">raio-x da banca</div><div class="cs">nenhum ponto fraco claro ' + esc(r.scope) + '. Segue o plano.</div></div></div></div>';
+    var h = '<div class="card rx rv' + (pro ? '' : ' clk') + '"' + (pro ? '' : ' data-act="pwOpen" data-f="raiox"') + '><div class="rx-h"><span class="rx-ic" aria-hidden="true">VAR</span><div><div class="ct">raio-x da banca</div><div class="cs">' + esc(r.scope) + ', em ' + r.n + ' apostas liquidadas</div></div></div>';
     h += '<div class="rx-big"><span class="tn neg">' + money(r.total) + '</span><span class="sm">escaparam no seu ponto mais fraco</span></div>';
-    h += '<div class="rx-list' + (pro ? '' : ' blur') + '">' + r.leaks.map(function (l) { return '<div class="kv"><span>' + esc(l.dim) + ' · <b>' + esc(pro ? l.key : '•••••••') + '</b> · ' + l.n + ' apostas</span><b class="tn neg">' + money(l.v) + '</b></div>'; }).join('') + '</div>';
-    if (!pro) h += '<div class="rx-cta"><span>' + ic('lock', 'width:14px;height:14px') + 'ver onde está vazando</span>' + ic('chev') + '</div>';
+    h += '<div class="rx-list' + (pro ? '' : ' blur') + '"' + (pro ? '' : ' aria-hidden="true"') + '>' + r.leaks.map(function (l) { return '<div class="kv"><span>' + esc(l.dim) + ' · <b>' + esc(pro ? l.key : '•••••••') + '</b> · ' + l.n + ' apostas</span><b class="tn neg">' + money(l.v) + '</b></div>'; }).join('') + '</div>';
+    if (!pro) h += '<div class="rx-cta"><span>' + ic('lock', 'width:15px;height:15px') + 'ver o replay: onde vazou</span>' + ic('chev') + '</div>';
     return h + '</div>';
   }
+  GP.raioxCard = raioxCard;
 
   /* ---------- página de planos ---------- */
   var ROWS = [
@@ -166,11 +168,13 @@
     var mt = C.metrics(GP.bets()), st = mt.stAvg > 0 ? mt.stAvg : 50;
     var sub = S.owner ? 'você é o dono · tudo liberado' : paid ? GP.planName() + (l && l.until ? ' · vale até ' + GP.fdt(l.until, { day: '2-digit', month: '2-digit', year: 'numeric' }) : ' · tudo liberado') : tl ? 'teste pro · faltam ' + tl + (tl === 1 ? ' dia' : ' dias') : 'você está no grátis';
     var h = '<div class="hd"><div><h1>planos</h1><div class="sub">' + esc(sub) + '</div></div>' + (paid ? '' : '<button class="pl" type="button" data-act="redeemSheet">' + ic('lock', 'width:15px;height:15px') + 'tenho um código</button>') + '</div>';
-    h += '<div class="card rv pl-hero"><div class="pl-glow"></div><div style="position:relative"><span class="lock">' + ic('lock', 'width:12px;height:12px') + 'gamb· pro</span><div class="plh-t">Pare de adivinhar onde a banca vaza.</div><p class="plh-p">O grátis organiza. O pro mostra, com os seus números, em qual mercado, esporte e faixa de odd você perde dinheiro, e te segura antes do tilt.</p></div></div>';
+    var rx = GP.raiox(), rxLine = rx.ready && rx.leaks.length ? '<p class="plh-p" style="margin-top:12px"><b style="color:var(--onshell)">' + esc(rx.scope.charAt(0).toUpperCase() + rx.scope.slice(1)) + ', ' + esc(money(Math.abs(rx.total))) + ' escaparam no seu ponto mais fraco.</b> ' + (GP.isPro() ? 'O replay está no início.' : 'O replay mostra onde.') + '</p>' : '';
+    h += '<section class="card pl-hero" aria-label="gamb· pro"><span class="lock">' + ic('lock', 'width:12px;height:12px') + 'gamb· pro</span><div class="plh-t">Pare de adivinhar onde a banca vaza.</div><p class="plh-p">O grátis organiza. O pro mostra, com os seus números, em qual mercado, esporte e faixa de odd você perde dinheiro, e te segura antes do tilt.</p>' + rxLine +
+      '<div class="plh-var"><div><b>grátis: o juiz marca a falta</b><span>o raio-x mostra quanto vazou</span></div><div class="on"><b>pro: o VAR mostra o replay</b><span>onde vazou, com o valor de cada ponto fraco</span></div></div></section>';
     h += '<div class="plg3">';
     h += '<div class="card rv plc"><div class="ct">grátis</div><div class="cs">pra organizar a banca</div><div class="plp">R$ 0</div><div class="sm">pra sempre</div><ul>' + ['Até 2 casas', 'Registro e caixa completos', 'Planner, stop e pausa', 'Placar de disciplina', 'Valor total do raio-x'].map(function (x) { return '<li>' + ic('check', 'width:16px;height:16px') + esc(x) + '</li>'; }).join('') + '</ul><div class="btn s2 w" style="pointer-events:none">' + (paid || tl ? 'incluso' : 'seu plano atual') + '</div></div>';
     var anoTab = UI.bill === 'mes' ? 'mes' : 'ano';
-    h += '<div class="card rv plc hot"><span class="pltag">mais escolhido</span><div class="ct">pro</div><div class="cs">pra parar de vazar banca</div><div class="seg mini">' + [['ano', 'anual −30%'], ['mes', 'mensal']].map(function (x) { return '<button type="button" data-act="bill" data-v="' + x[0] + '" aria-pressed="' + (anoTab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="plp">' + brl(anoTab === 'ano' ? PRICE.ano / 12 : PRICE.mes) + '<span>/mês</span></div><div class="sm">' + (anoTab === 'ano' ? 'cobrado ' + brl(PRICE.ano) + ' por ano' : 'sem fidelidade') + '</div><ul>' + ['Tudo do grátis, com casas ilimitadas', 'Raio-x completo: onde e quanto vaza', 'Análise completa e drawdown', 'Print e voz com IA pra lançar', 'Alertas, metas e PDF'].map(function (x) { return '<li>' + ic('check', 'width:16px;height:16px') + esc(x) + '</li>'; }).join('') + '</ul>' +
+    h += '<div class="card rv plc hot"><span class="pltag">recomendado</span><div class="ct">pro</div><div class="cs">pra parar de vazar banca</div><div class="seg mini">' + [['ano', 'anual −30%'], ['mes', 'mensal']].map(function (x) { return '<button type="button" data-act="bill" data-v="' + x[0] + '" aria-pressed="' + (anoTab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="plp">' + brl(anoTab === 'ano' ? PRICE.ano / 12 : PRICE.mes) + '<span>/mês</span></div><div class="sm">' + (anoTab === 'ano' ? 'cobrado ' + brl(PRICE.ano) + ' por ano' : 'sem fidelidade') + '</div><ul>' + ['Tudo do grátis, com casas ilimitadas', 'Raio-x completo: onde e quanto vaza', 'Análise completa e drawdown', 'Print e voz com IA pra lançar', 'Alertas, metas e PDF'].map(function (x) { return '<li>' + ic('check', 'width:16px;height:16px') + esc(x) + '</li>'; }).join('') + '</ul>' +
       (paid ? '<div class="btn w" style="pointer-events:none">' + ic('check', 'width:16px;height:16px') + 'ativo</div>' : canTrial ? '<button class="btn w" type="button" data-act="pwTrial">testar 7 dias grátis</button><button class="btn tx w" type="button" data-act="checkoutT" data-v="' + anoTab + '">ou assinar agora</button>' : '<button class="btn w" type="button" data-act="checkoutT" data-v="' + anoTab + '">assinar o pro ' + (anoTab === 'ano' ? 'anual' : 'mensal') + '</button>') + '</div>';
     h += '<div class="card rv plc vit"><span class="pltag dk">lançamento</span><div class="ct">vitalício</div><div class="cs">pra quem já decidiu</div><div class="plp">' + brl(PRICE.vit) + '</div><div class="sm">pagamento único, sem mensalidade</div><ul>' + ['Tudo do pro, pra sempre', 'Todas as novidades que entrarem', 'Equivale a menos de 2 anos do anual', 'Atendimento direto no WhatsApp'].map(function (x) { return '<li>' + ic('check', 'width:16px;height:16px') + esc(x) + '</li>'; }).join('') + '</ul>' + (paid && l && l.tier === 'vit' ? '<div class="btn br w" style="pointer-events:none">ativo</div>' : '<button class="btn br w" type="button" data-act="checkoutT" data-v="vit">quero o vitalício</button>') + '</div>';
     h += '</div>';
@@ -235,16 +239,13 @@
     setPlan: function (el) { if (el.dataset.v === 'free') { S.meta.plan = 'free'; delete S.meta.lic; GP.saveMeta(); GP.render(); GP.toast('Voltou pro grátis.'); } }
   });
 
-  /* ---------- início: raio-x, faixa do teste e aviso de vencimento ---------- */
-  var homeOrig = GP.views.inicio;
-  GP.views.inicio = function () {
-    var out = homeOrig(), tl = GP.trialLeft(), extra = '', l = S.meta.lic;
-    if (tl) extra = '<div class="banner clk' + (tl <= 2 ? ' w' : '') + '" data-go="planos">' + ic('lock') + '<span class="sp"><b>Teste pro: ' + (tl === 1 ? 'último dia' : 'faltam ' + tl + ' dias') + '.</b> ' + (tl <= 2 ? 'Assine pra não perder o raio-x e a análise completa.' : 'Tudo liberado até lá.') + '</span>' + ic('chev') + '</div>';
-    else if (GP.paid() && l && l.until) { var dl = Math.ceil((Date.parse(l.until) - Date.now()) / 864e5); if (dl <= 5) extra = '<div class="banner w clk" data-go="planos">' + ic('warn') + '<span class="sp"><b>Seu pro vence em ' + dl + (dl === 1 ? ' dia' : ' dias') + '.</b> Renove no WhatsApp pra continuar com tudo.</span>' + ic('chev') + '</div>'; }
-    else if (!GP.paid() && S.meta.licOld) extra = '<div class="banner clk" data-go="planos">' + ic('lock') + '<span class="sp"><b>Seu pro venceu.</b> Renove pra voltar a ver o raio-x completo.</span>' + ic('chev') + '</div>';
-    extra += raioxCard();
-    var at = out.indexOf('<div class="dash">');
-    return at >= 0 ? out.slice(0, at) + extra + out.slice(at) : out + extra;
+  /* ---------- início: faixa do teste e aviso de vencimento ---------- */
+  GP.trialBanner = function () {
+    var tl = GP.trialLeft(), l = S.meta.lic;
+    if (tl) return '<div class="banner clk' + (tl <= 2 ? ' w' : '') + '" data-go="planos">' + ic('lock') + '<span class="sp"><b>Teste pro: ' + (tl === 1 ? 'último dia' : 'faltam ' + tl + ' dias') + '.</b> ' + (tl <= 2 ? 'Assine pra não perder o raio-x e a análise completa.' : 'Tudo liberado até lá.') + '</span>' + ic('chev') + '</div>';
+    if (GP.paid() && l && l.until) { var dl = Math.ceil((Date.parse(l.until) - Date.now()) / 864e5); if (dl <= 5) return '<div class="banner w clk" data-go="planos">' + ic('warn') + '<span class="sp"><b>Seu pro vence em ' + dl + (dl === 1 ? ' dia' : ' dias') + '.</b> Renove no WhatsApp pra continuar com tudo.</span>' + ic('chev') + '</div>'; return ''; }
+    if (!GP.paid() && S.meta.licOld) return '<div class="banner clk" data-go="planos">' + ic('lock') + '<span class="sp"><b>Seu pro venceu.</b> Renove pra voltar a ver o replay do raio-x.</span>' + ic('chev') + '</div>';
+    return '';
   };
 
   /* ---------- análise: recortes travados aparecem borrados, não somem ---------- */
@@ -252,7 +253,7 @@
   GP.after.analise = function () {
     if (anAfterOrig) anAfterOrig();
     if (GP.tem('analiseFull')) return;
-    GP.$$('#view .rings, #view .bub').forEach(function (el) { var c = el.closest('.card'); if (!c || c.querySelector('.lk-ov')) return; c.classList.add('locked'); var o = document.createElement('button'); o.type = 'button'; o.className = 'lk-ov'; o.dataset.act = 'pwOpen'; o.dataset.f = 'analiseFull'; o.innerHTML = ic('lock') + '<b>recurso pro</b><span class="sm">toque pra ver</span>'; c.appendChild(o); });
+    GP.$$('#view .pro-an').forEach(function (c) { if (!c || c.querySelector('.lk-ov')) return; c.classList.add('locked'); var o = document.createElement('button'); o.type = 'button'; o.className = 'lk-ov'; o.dataset.act = 'pwOpen'; o.dataset.f = 'analiseFull'; o.innerHTML = ic('lock') + '<b>recurso pro</b><span class="sm">toque pra ver</span>'; c.appendChild(o); });
   };
 
   /* ---------- config: plano e códigos ---------- */

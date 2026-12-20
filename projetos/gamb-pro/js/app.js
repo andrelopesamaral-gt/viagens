@@ -37,7 +37,8 @@
     warn: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
     trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>', edit: '<path d="M4 20h4L20 8l-4-4L4 16z"/>',
     chat: '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/>',
-    check: '<path d="m5 12 5 5 9-10"/>', up: '<path d="M12 19V5M5 12l7-7 7 7"/>'
+    check: '<path d="m5 12 5 5 9-10"/>', up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    cards: '<rect x="4" y="6" width="9.5" height="13.5" rx="1.6" transform="rotate(-10 8.75 12.75)"/><rect x="10.5" y="4" width="9.5" height="13.5" rx="1.6" transform="rotate(8 15.25 10.75)"/>'
   };
   GP.ic = function (n, st) { return '<svg class="ico" viewBox="0 0 24 24"' + (st ? ' style="' + st + '"' : '') + '>' + (ICO[n] || '') + '</svg>'; };
   var ic = GP.ic;
@@ -258,21 +259,16 @@
   GP.MARK = '<svg viewBox="0 0 100 110"><path class="mkr" fill-rule="evenodd" d="M50 17a28 28 0 1 1 0 56a28 28 0 1 1 0-56zm0 12.5a15.5 15.5 0 1 0 0 31a15.5 15.5 0 1 0 0-31z"/><path class="mkr" d="M24 86.5L76.5 71.5V87L24 102z"/><circle class="mkd" cx="80" cy="18" r="7.2"/></svg>';
   GP.logoHTML = function (pro) { return '<span class="mk">' + GP.MARK + '</span>amb' + (pro === false ? '' : '<span class="pr">pro</span>'); };
   function renderNav() {
-    var r = UI.route, inMore = MORE.some(function (m) { return m[0] === r; }), al = S.ready ? GP.alerts().length : 0;
-    var nb = function (n) { return '<button type="button" data-go="' + n[0] + '" aria-label="' + t(n[0]) + '" aria-current="' + (r === n[0]) + '">' + ic(n[1]) + '</button>'; };
-    var fanB = function (a, i, l) { return '<button type="button" data-act="' + a + '" aria-label="' + l + '">' + ic(i) + '<span>' + l + '</span></button>'; };
-    GP.$('#nav').innerHTML = '<svg class="nbg" preserveAspectRatio="none" aria-hidden="true"><path/></svg>' + nb(NAVI[0]) + nb(NAVI[1]) + '<span></span>' + nb(NAVI[2]) + nb(NAVI[3]) + '<div class="fan">' + fanB('fanNova', 'list', 'rápida') + fanB('fanPrint', 'cam', 'print') + fanB('fanVoz', 'mic', 'voz') + fanB('fanCx', 'wallet', 'caixa') + '</div><button type="button" class="fab" data-act="fanToggle" aria-label="' + t('novaAposta') + '" aria-expanded="false">' + ic('plus') + '</button>';
-    if (GP.navShape) GP.navShape();
-    GP.$('#tabs').innerHTML = '<span class="glider"></span>' + NAVI.map(function (n) { return '<button type="button" data-go="' + n[0] + '" aria-current="' + (r === n[0]) + '">' + ic(n[1]) + t(n[0]) + '</button>'; }).join('');
-    GP.$('#rail').innerHTML = '<button type="button" data-go="inicio" data-tip="' + t('inicio') + '" aria-current="' + (r === 'inicio') + '">' + ic('tiles') + '</button><span class="sep"></span>' + MORE.map(function (n) { return '<button type="button" data-go="' + n[0] + '" data-tip="' + t(n[0]) + '" aria-current="' + (r === n[0]) + '">' + ic(n[1]) + '</button>'; }).join('');
-    var bell = ic('bell') + (al ? '<span class="dot">' + al + '</span>' : '');
-    ['#topBell', '#mBell'].forEach(function (q) { var e = GP.$(q); if (e) e.innerHTML = bell; });
+    var r = UI.route, al = S.ready ? GP.cardCount() : 0;
+    var nb = function (n) { return '<button type="button" data-go="' + n[0] + '" aria-current="' + (r === n[0]) + '">' + ic(n[1]) + '<span>' + t(n[0]) + '</span></button>'; };
+    var fanB = function (a, i, l) { return '<button type="button" data-act="' + a + '">' + ic(i) + '<span>' + l + '</span></button>'; };
+    GP.$('#nav').innerHTML = nb(NAVI[0]) + nb(NAVI[1]) + '<button type="button" class="fab" data-act="fanToggle" aria-label="nova aposta" aria-expanded="false">' + ic('plus') + '</button>' + nb(NAVI[2]) + nb(NAVI[3]) + '<div class="fan">' + fanB('fanNova', 'list', 'registro rápido') + fanB('fanPrint', 'cam', 'lançar por print') + fanB('fanVoz', 'mic', 'lançar falando') + fanB('fanCx', 'wallet', 'movimento de caixa') + '</div>';
+    GP.$('#tabs').innerHTML = NAVI.concat([null], MORE).map(function (n) { return n ? '<button type="button" data-go="' + n[0] + '" aria-current="' + (r === n[0]) + '">' + ic(n[1]) + t(n[0]) + '</button>' : '<span class="sep"></span>'; }).join('');
+    var bell = ic('cards') + (al ? '<span class="dot">' + al + '</span>' : '');
+    ['#topBell', '#mBell'].forEach(function (q) { var e = GP.$(q); if (e) { e.innerHTML = bell; e.setAttribute('aria-label', al ? al + (al === 1 ? ' cartão' : ' cartões') + ' hoje' : 'cartões e alertas'); } });
     ['#topLogo', '#mLogo'].forEach(function (q) { var e = GP.$(q); if (e && !e.innerHTML) e.innerHTML = GP.logoHTML(GP.isPro ? GP.isPro() : true); });
     var nm = S.userName || '', ini = nm ? nm.trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase() : '';
     ['#topAv', '#mAv'].forEach(function (q) { var e = GP.$(q); if (e) e.innerHTML = ini || ic('user', 'width:18px;height:18px'); });
-    GP.$('#fab').hidden = !(r === 'inicio' || r === 'apostas' || r === 'grade');
-    GP.$('#fabT').textContent = t('novaAposta').replace('+ ', '');
-    if (GP.navFx) GP.navFx();
   }
   GP.renderNav = renderNav;
   function route() { var h = (location.hash || '').slice(1); UI.route = ROUTES.indexOf(h) >= 0 ? h : 'inicio'; renderNav(); GP.render(); }
@@ -364,13 +360,19 @@
 
   /* ---------- início ---------- */
   function greet() { var h = +C.localParts(new Date().toISOString(), GP.tz()).hour; return h < 12 ? 'bom dia' : h < 18 ? 'boa tarde' : 'boa noite'; }
-  GP.escudo = function (sig, cor) { return '<span class="esc" style="background:' + esc(cor || '#8A919E') + '">' + esc(String(sig || '?').slice(0, 3)) + '</span>'; };
+  GP.chipStyle = function (cor) {
+    cor = /^#[0-9a-f]{6}$/i.test(cor || '') ? cor : '#5C626C';
+    var n = parseInt(cor.slice(1), 16), lin = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    var L = 0.2126 * lin(n >> 16) + 0.7152 * lin(n >> 8 & 255) + 0.0722 * lin(n & 255);
+    return 'background:' + cor + ';color:' + (L > 0.18 ? '#15171A' : '#fff');
+  };
+  GP.escudo = function (sig, cor) { return '<span class="esc" style="' + GP.chipStyle(cor) + '">' + esc(String(sig || '?').slice(0, 3)) + '</span>'; };
   GP.betRow = function (b, quick) {
     var h = GP.house(b.h), p = C.profit(b), set = C.settled(b);
     var right = set ? '<b class="tn ' + GP.cls(p) + '">' + GP.money(p, true) + '</b>' : '<b class="tn">' + GP.money(b.st) + '</b>';
     var qs = quick && b.s === 'pend' ? '<div class="qs"><button type="button" class="g" data-act="qset" data-id="' + esc(b.id) + '" data-s="green">green</button><button type="button" class="r" data-act="qset" data-id="' + esc(b.id) + '" data-s="red">red</button><button type="button" data-act="settle" data-id="' + esc(b.id) + '">' + t('mais2') + '</button></div>' : '';
     var a = (b.ta || '?').slice(0, 3).toUpperCase(), c = (b.tb || '').slice(0, 3).toUpperCase();
-    return '<div class="row clk" data-act="betOpen" data-id="' + esc(b.id) + '"><span class="escs">' + GP.escudo(a, h.color) + (c ? GP.escudo(c, '#8A919E') : '') + '</span><span class="t"><b>' + esc(b.tit || C.title(b)) + '</b><small>' + esc(h.label) + ' · ' + esc(GP.SPN[b.sp] || '') + ' · ' + GP.n2(b.odd) + ' · ' + GP.fdt(b.at) + (b.fb ? ' · freebet' : '') + (b.live ? ' · ' + t('aoVivo') : '') + (b.inc ? ' · faltam detalhes' : '') + '</small>' + qs + '</span><span class="r">' + right + '<span class="tag ' + b.s + '">' + t('st_' + b.s) + '</span></span></div>';
+    return '<div class="row clk" data-act="betOpen" data-id="' + esc(b.id) + '"><span class="escs">' + GP.escudo(a, h.color) + (c ? GP.escudo(c, '#5C626C') : '') + '</span><span class="t"><b>' + esc(b.tit || C.title(b)) + '</b><small>' + esc(h.label) + ' · ' + esc(GP.SPN[b.sp] || '') + ' · ' + GP.n2(b.odd) + ' · ' + GP.fdt(b.at) + (b.fb ? ' · freebet' : '') + (b.live ? ' · ' + t('aoVivo') : '') + (b.inc ? ' · faltam detalhes' : '') + '</small>' + qs + '</span><span class="r">' + right + '<span class="tag ' + b.s + '">' + t('st_' + b.s) + '</span></span></div>';
   };
   GP.views.inicio = function () {
     var m = S.meta, bets = GP.bets(), bk = GP.bank(), today = GP.today(), dr = GP.dayResult(today);
