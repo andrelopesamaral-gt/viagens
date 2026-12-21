@@ -1,0 +1,2058 @@
+{
+ "dia": "2026-12-16",
+ "janela": 48,
+ "versao": 3,
+ "gerado": "2026-12-16T14:54:00Z",
+ "fonte": "ESPN (odds DraftKings, Matchup Predictor, últimos 5) · lista oficial de lesões da NBA de hoje cedo e TalkBasket · Squawka, TheLines e Sports Mole (props) · Chargers.com e ESPN (NFL) · HLTV e Strafe (agenda do CS) · NBA de hoje e NFL: odds (60%) + médias e modelo da ESPN (40%) · NBA de amanhã: ainda sem odds · futebol: sem jogo das ligas acompanhadas na janela",
+ "avisos": {
+  "cs": "Sem CS tier 1 na janela: o PGL Major acabou dia 13. Só tier 2: ESL Challenger League, DraculaN e eXTREMESLAND.",
+  "tenis": "Sem Grand Slam, Masters/WTA 1000 ou Finals na janela. Tênis em pausa de fim de temporada.",
+  "como_ler": "Cada jogo traz o veredito e a odd mínima pra entrar. Abaixo dessa odd, passa."
+ },
+ "eventos": [
+  {
+   "id": "nba-401910117",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T00:00:00Z",
+   "local": "TD Garden, Boston",
+   "tv": "ESPN",
+   "casa": {
+    "sigla": "BOS",
+    "nome": "Boston Celtics",
+    "cor": "#008348",
+    "cor2": "#ffffff",
+    "campanha": "18-8 · 112.3 pts feitos, 102.8 sofridos",
+    "ult5": "WWWWW"
+   },
+   "fora": {
+    "sigla": "WSH",
+    "nome": "Washington Wizards",
+    "cor": "#e31837",
+    "cor2": "#002b5c",
+    "campanha": "9-17 · 108.9 pts feitos, 115.8 sofridos",
+    "ult5": "LLWWL"
+   },
+   "prob": {
+    "casa": 0.876,
+    "fora": 0.124
+   },
+   "odds": {
+    "casa": 1.18,
+    "empate": null,
+    "fora": 5.09,
+    "linha": "BOS -11.5",
+    "total": 218.5,
+    "over": 1.91,
+    "under": 1.91,
+    "abre": {
+     "casa": 1.18,
+     "fora": 5.19,
+     "linha": "BOS -11.5",
+     "total": 215.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Derrick White",
+      "st": "Dúvida",
+      "l": "descanso; deve ficar fora",
+      "k": 1
+     },
+     {
+      "n": "Payton Pritchard",
+      "st": "Provável",
+      "l": "motivo pessoal",
+      "k": 1
+     }
+    ],
+    "fora": [
+     {
+      "n": "Alex Sarr",
+      "st": "Dúvida",
+      "l": "pé",
+      "k": 1
+     },
+     {
+      "n": "Tristan Vukcevic",
+      "st": "Fora",
+      "l": "quadril"
+     },
+     {
+      "n": "Justin Champagnie",
+      "st": "Fora",
+      "l": "pé"
+     },
+     {
+      "n": "Jamir Watkins",
+      "st": "Fora",
+      "l": "joelho (cirurgia)"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Confirmado",
+    "acao": "passar",
+    "veredito": "Sem vantagem clara",
+    "porque": "As odds já estão bem perto da chance que a gente estima.",
+    "risco": "Derrick White deve descansar; Alex Sarr é dúvida no WSH.",
+    "texto": "BOS venceu os 2 jogos do ano contra o WSH, por 15 e 31 pontos. O total subiu de 215.5 pra 218.5. BOS -11.5 só interessa a 1.95 ou mais: hoje paga 1.87."
+   },
+   "angulos": [
+    {
+     "m": "BOS -11.5",
+     "min": 1.95,
+     "p": 0.538,
+     "pm": 0.511,
+     "porque": "BOS ganhou por 12+ em 3 dos 5 últimos, um deles contra o WSH.",
+     "rotulo": "Confirmado"
+    },
+    {
+     "m": "BOS under 115.5 pontos",
+     "min": 2.0,
+     "p": 0.53,
+     "pm": 0.518,
+     "porque": "BOS fez 115 ou menos em 3 dos 5 últimos.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "BOS ganhando por menos de 6 no intervalo: olha o BOS -5.5 ao vivo a 1.95 ou mais. Derrick White e Pritchard fora: passa."
+  },
+  {
+   "id": "nba-401910118",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T00:00:00Z",
+   "local": "Spectrum Center, Charlotte",
+   "tv": "",
+   "casa": {
+    "sigla": "CHA",
+    "nome": "Charlotte Hornets",
+    "cor": "#008ca8",
+    "cor2": "#1d1060",
+    "campanha": "7-17 · 102.7 pts feitos, 109.5 sofridos",
+    "ult5": "WWLLL"
+   },
+   "fora": {
+    "sigla": "LAC",
+    "nome": "LA Clippers",
+    "cor": "#12173f",
+    "cor2": "#c8102e",
+    "campanha": "5-19 · 109.3 pts feitos, 115.3 sofridos",
+    "ult5": "LLLLW"
+   },
+   "prob": {
+    "casa": 0.541,
+    "fora": 0.459
+   },
+   "odds": {
+    "casa": 1.63,
+    "empate": null,
+    "fora": 2.35,
+    "linha": "CHA -3.5",
+    "total": 212.5,
+    "over": 1.89,
+    "under": 1.93,
+    "abre": {
+     "casa": 1.72,
+     "fora": 2.18,
+     "linha": "CHA -2.5",
+     "total": 212.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Kon Knueppel",
+      "st": "Fora",
+      "l": "posterior da coxa",
+      "k": 1
+     }
+    ],
+    "fora": [
+     {
+      "n": "Bradley Beal",
+      "st": "Fora",
+      "l": "joelho",
+      "k": 1
+     },
+     {
+      "n": "Yanic Konan Niederhauser",
+      "st": "Fora",
+      "l": "dedo do pé"
+     },
+     {
+      "n": "Jordan Miller",
+      "st": "Fora",
+      "l": "ombro (cirurgia)"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "LAC over 104.5 pontos a 1.90 ou mais",
+    "porque": "LAC tem média de 109.3 e passou de 104.5 em 3/5.",
+    "risco": "CHA segurou WSH em 90 e TOR em 99 nos 2 últimos.",
+    "texto": "A odd do jogo projeta ~104.5 pontos pro LAC; a gente projeta ~108. CHA segue sem Kon Knueppel. Confira a odd de pontos do LAC na sua casa."
+   },
+   "angulos": [
+    {
+     "m": "LAC over 104.5 pontos",
+     "min": 1.9,
+     "p": 0.555,
+     "pm": 0.5,
+     "porque": "LAC fez 106+ em 3 dos 5 últimos. CHA sofre 109.5 por jogo.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 212.5 pontos",
+     "min": 1.95,
+     "p": 0.541,
+     "pm": 0.504,
+     "porque": "Jogos do LAC passaram de 212 em 3/5; do CHA, em 2/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "LAC +3.5",
+     "min": 2.0,
+     "p": 0.531,
+     "pm": 0.502,
+     "porque": "O modelo da ESPN dá só 54.1% pro CHA. LAC perdeu 2 dos 5 últimos por 2 pontos ou menos.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "LAC com 26+ no 1º quarto: segura o over de pontos. Abaixo de 20: sai."
+  },
+  {
+   "id": "nba-401910119",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T00:00:00Z",
+   "local": "Little Caesars Arena, Detroit",
+   "tv": "",
+   "casa": {
+    "sigla": "DET",
+    "nome": "Detroit Pistons",
+    "cor": "#1d428a",
+    "cor2": "#c8102e",
+    "campanha": "15-10 · 110.7 pts feitos, 106.3 sofridos",
+    "ult5": "LLWLW"
+   },
+   "fora": {
+    "sigla": "PHX",
+    "nome": "Phoenix Suns",
+    "cor": "#29127a",
+    "cor2": "#e56020",
+    "campanha": "11-14 · 112.6 pts feitos, 114.7 sofridos",
+    "ult5": "WLLLW"
+   },
+   "prob": {
+    "casa": 0.646,
+    "fora": 0.354
+   },
+   "odds": {
+    "casa": 1.5,
+    "empate": null,
+    "fora": 2.68,
+    "linha": "DET -5.5",
+    "total": 214.5,
+    "over": 1.87,
+    "under": 1.95,
+    "abre": {
+     "casa": 1.52,
+     "fora": 2.6,
+     "linha": "DET -5.5",
+     "total": 216.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Cade Cunningham",
+      "st": "Fora",
+      "l": "joelho; 24.2 pts",
+      "k": 1
+     },
+     {
+      "n": "Jalen Duren",
+      "st": "Dúvida",
+      "l": "coxa e tornozelo",
+      "k": 1
+     },
+     {
+      "n": "Javonte Green",
+      "st": "Fora",
+      "l": "virilha"
+     },
+     {
+      "n": "Paul Reed",
+      "st": "Fora",
+      "l": "tornozelo"
+     },
+     {
+      "n": "Taurean Prince",
+      "st": "Fora",
+      "l": "joelho"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Collin Gillespie",
+      "st": "Fora",
+      "l": "tornozelo",
+      "k": 1
+     },
+     {
+      "n": "Luke Kennard",
+      "st": "Dúvida",
+      "l": "pescoço; deve ficar fora"
+     },
+     {
+      "n": "Koa Peat",
+      "st": "Fora",
+      "l": "tornozelo"
+     },
+     {
+      "n": "Mark Williams",
+      "st": "Fora",
+      "l": "ombro (cirurgia)",
+      "k": 1
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "PHX over 104.5 pontos a 1.90 ou mais",
+    "porque": "PHX fez 110+ em 4/5 e tem média de 112.6.",
+    "risco": "Sem Collin Gillespie, que fez 25 na segunda, PHX perde arremesso.",
+    "texto": "A odd do jogo projeta ~104.5 pontos pro PHX; a gente projeta ~108, já com desconto pelos desfalques. O total caiu de 216.5 pra 214.5. DET sem Cade Cunningham cria menos."
+   },
+   "angulos": [
+    {
+     "m": "PHX over 104.5 pontos",
+     "min": 1.9,
+     "p": 0.548,
+     "pm": 0.5,
+     "porque": "PHX fez 110+ em 4 dos 5 últimos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 214.5 pontos",
+     "min": 2.0,
+     "p": 0.533,
+     "pm": 0.511,
+     "porque": "Jogos do PHX somaram 217+ nos 5 últimos; do DET, só em 2/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "DET vence (ML)",
+     "min": 1.65,
+     "p": 0.644,
+     "pm": 0.642,
+     "porque": "O modelo da ESPN dá DET 64.6%, igual ao que a odd paga.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "PHX com 27+ no 1º quarto: segura o over. Duren confirmado fora: melhora pro PHX no garrafão."
+  },
+  {
+   "id": "nba-401910120",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T00:00:00Z",
+   "local": "Gainbridge Fieldhouse, Indianápolis",
+   "tv": "",
+   "casa": {
+    "sigla": "IND",
+    "nome": "Indiana Pacers",
+    "cor": "#0c2340",
+    "cor2": "#ffd520",
+    "campanha": "10-15 · 113.3 pts feitos, 114.1 sofridos",
+    "ult5": "WLWWW"
+   },
+   "fora": {
+    "sigla": "GS",
+    "nome": "Golden State Warriors",
+    "cor": "#fdb927",
+    "cor2": "#1d428a",
+    "campanha": "14-11 · 113.4 pts feitos, 113.0 sofridos",
+    "ult5": "LWWWL"
+   },
+   "prob": {
+    "casa": 0.553,
+    "fora": 0.447
+   },
+   "odds": {
+    "casa": 1.63,
+    "empate": null,
+    "fora": 2.35,
+    "linha": "IND -3.5",
+    "total": 230.5,
+    "over": 1.93,
+    "under": 1.88,
+    "abre": {
+     "casa": 1.88,
+     "fora": 1.97,
+     "linha": "IND -1.5",
+     "total": 233.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Tyrese Haliburton",
+      "st": "Dúvida",
+      "l": "panturrilha",
+      "k": 1
+     },
+     {
+      "n": "Johnny Furphy",
+      "st": "Fora",
+      "l": "recondicionamento"
+     },
+     {
+      "n": "Quenton Jackson",
+      "st": "Fora",
+      "l": "pé"
+     },
+     {
+      "n": "Ben Sheppard",
+      "st": "Fora",
+      "l": "joelho"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Draymond Green",
+      "st": "Dúvida",
+      "l": "ombro",
+      "k": 1
+     },
+     {
+      "n": "Jimmy Butler III",
+      "st": "Fora",
+      "l": "joelho (cirurgia)",
+      "k": 1
+     },
+     {
+      "n": "Kristaps Porzingis",
+      "st": "Fora",
+      "l": "fora do time",
+      "k": 1
+     },
+     {
+      "n": "Moses Moody",
+      "st": "Fora",
+      "l": "joelho (cirurgia)"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "Curry over 27.5 pontos a 1.95 ou mais",
+    "porque": "Curry tem média de 29.5 e vem de 40 pontos em Memphis.",
+    "risco": "São só 11 jogos no ano; ele fez menos de 25 em 3/5.",
+    "texto": "Na última leitura, o over 27.5 pagava 1.91. Outra casa tinha a linha em 24.5: essa vale a 1.70 ou mais. A odd do IND caiu de 1.88 pra 1.63, e Haliburton segue como dúvida."
+   },
+   "angulos": [
+    {
+     "m": "Stephen Curry over 27.5 pontos",
+     "min": 1.95,
+     "p": 0.539,
+     "pm": 0.49,
+     "porque": "Passou de 27.5 em 6 dos 10 últimos jogos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "GS over 113.5 pontos",
+     "min": 2.0,
+     "p": 0.525,
+     "pm": 0.5,
+     "porque": "GS fez 116+ em 4 dos 5 últimos. IND sofre 114.1 por jogo.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "GS +3.5",
+     "min": 2.0,
+     "p": 0.528,
+     "pm": 0.504,
+     "porque": "O modelo da ESPN dá só 55.3% pro IND. GS está 4-9 fora de casa.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "Curry com 9+ no 1º quarto: segura o over. Curry com 2 faltas cedo ou GS perdendo por 20: sai."
+  },
+  {
+   "id": "nba-401910121",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T00:00:00Z",
+   "local": "Kia Center, Orlando",
+   "tv": "",
+   "casa": {
+    "sigla": "ORL",
+    "nome": "Orlando Magic",
+    "cor": "#0150b5",
+    "cor2": "#9ca0a3",
+    "campanha": "13-11 · 109.3 pts feitos, 108.8 sofridos",
+    "ult5": "WWLWW"
+   },
+   "fora": {
+    "sigla": "CLE",
+    "nome": "Cleveland Cavaliers",
+    "cor": "#860038",
+    "cor2": "#bc945c",
+    "campanha": "10-16 · 114.8 pts feitos, 117.9 sofridos",
+    "ult5": "LLLLW"
+   },
+   "prob": {
+    "casa": 0.514,
+    "fora": 0.486
+   },
+   "odds": {
+    "casa": 1.59,
+    "empate": null,
+    "fora": 2.42,
+    "linha": "ORL -4.5",
+    "total": 218.5,
+    "over": 1.95,
+    "under": 1.87,
+    "abre": {
+     "casa": 1.62,
+     "fora": 2.35,
+     "linha": "ORL -3.5",
+     "total": 217.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Franz Wagner",
+      "st": "Fora",
+      "l": "tornozelo; 24.7 pts",
+      "k": 1
+     },
+     {
+      "n": "Paolo Banchero",
+      "st": "Fora",
+      "l": "tornozelo",
+      "k": 1
+     },
+     {
+      "n": "Jonathan Isaac",
+      "st": "Fora",
+      "l": "joelho"
+     },
+     {
+      "n": "Noah Penda",
+      "st": "Fora",
+      "l": "posterior da coxa"
+     },
+     {
+      "n": "Izaiyah Nelson",
+      "st": "Fora",
+      "l": "tornozelo (cirurgia)"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Nae'Qwan Tomlin",
+      "st": "Fora",
+      "l": "costas"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "ORL over 111.5 pontos a 1.90 ou mais",
+    "porque": "CLE sofreu 116+ em 4/5 e joga a segunda noite seguida.",
+    "risco": "ORL segue sem Franz Wagner e Paolo Banchero.",
+    "texto": "A gente projeta ~115 pontos pro ORL. ORL já fez 118 no CLE no dia 5 e 133 no PHI na segunda. O CLE ainda não tinha enviado a lista de desfalques de hoje."
+   },
+   "angulos": [
+    {
+     "m": "ORL over 111.5 pontos",
+     "min": 1.9,
+     "p": 0.553,
+     "pm": 0.5,
+     "porque": "CLE sofreu 116+ em 4 dos 5 últimos. ORL fez 118+ em 3/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "CLE +4.5",
+     "min": 1.85,
+     "p": 0.562,
+     "pm": 0.515,
+     "porque": "O modelo da ESPN dá jogo quase igual: ORL 51.4%. Mas CLE perdeu 4 seguidas.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 218.5 pontos",
+     "min": 2.0,
+     "p": 0.533,
+     "pm": 0.489,
+     "porque": "Jogos do CLE somaram 220+ nos 5 últimos; do ORL, em 2/5.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "ORL com 28+ no 1º quarto: segura o over. Abaixo de 22: sai. Donovan Mitchell poupado: passa o CLE +4.5."
+  },
+  {
+   "id": "nba-401910122",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T00:30:00Z",
+   "local": "Barclays Center, Brooklyn",
+   "tv": "",
+   "casa": {
+    "sigla": "BKN",
+    "nome": "Brooklyn Nets",
+    "cor": "#000000",
+    "cor2": "#ffffff",
+    "campanha": "9-16 · 110.9 pts feitos, 116.4 sofridos",
+    "ult5": "WLWWW"
+   },
+   "fora": {
+    "sigla": "DAL",
+    "nome": "Dallas Mavericks",
+    "cor": "#0064b1",
+    "cor2": "#bbc4ca",
+    "campanha": "14-10 · 113.0 pts feitos, 111.6 sofridos",
+    "ult5": "WWLLL"
+   },
+   "prob": {
+    "casa": 0.387,
+    "fora": 0.613
+   },
+   "odds": {
+    "casa": 2.35,
+    "empate": null,
+    "fora": 1.63,
+    "linha": "DAL -3.5",
+    "total": 224.5,
+    "over": 1.88,
+    "under": 1.93,
+    "abre": {
+     "casa": 2.28,
+     "fora": 1.66,
+     "linha": "DAL -3.5",
+     "total": 225.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Day'Ron Sharpe",
+      "st": "Provável",
+      "l": "joelho",
+      "k": 1
+     },
+     {
+      "n": "Moritz Wagner",
+      "st": "Fora",
+      "l": "joelho"
+     },
+     {
+      "n": "Nolan Traore",
+      "st": "Fora",
+      "l": "posterior da coxa"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Kyrie Irving",
+      "st": "Dúvida",
+      "l": "polegar",
+      "k": 1
+     },
+     {
+      "n": "P.J. Washington",
+      "st": "Dúvida",
+      "l": "dedo; deve ficar fora",
+      "k": 1
+     },
+     {
+      "n": "Dereck Lively II",
+      "st": "Fora",
+      "l": "pé (cirurgia)",
+      "k": 1
+     },
+     {
+      "n": "Jett Howard",
+      "st": "Dúvida",
+      "l": "joelho"
+     },
+     {
+      "n": "Sergio de Larrea",
+      "st": "Dúvida",
+      "l": "joelho; deve ficar fora"
+     },
+     {
+      "n": "Tarik Biberovic",
+      "st": "Fora",
+      "l": "calcanhar"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "passar",
+    "veredito": "Sem vantagem clara",
+    "porque": "Nossa projeção bate com a odd: ~225 pontos e DAL ~3 na frente.",
+    "risco": "Kyrie Irving é dúvida e muda o ataque do DAL.",
+    "texto": "BKN venceu 4 dos 5 últimos. DAL deve jogar sem P.J. Washington. Nada passa de 4 pontos de diferença aqui."
+   },
+   "angulos": [
+    {
+     "m": "BKN over 110.5 pontos",
+     "min": 2.0,
+     "p": 0.522,
+     "pm": 0.5,
+     "porque": "BKN fez 118+ em 3 dos 5 últimos, um deles na prorrogação.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "DAL under 114.5 pontos",
+     "min": 1.95,
+     "p": 0.538,
+     "pm": 0.518,
+     "porque": "DAL fez 104 ou menos em 2/5 e 119+ em 3/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "DAL vence (ML)",
+     "min": 1.75,
+     "p": 0.6,
+     "pm": 0.591,
+     "porque": "O modelo da ESPN dá DAL 61.3%. DAL fez 130 a 93 no BKN em novembro.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "Kyrie Irving fora: olha o BKN +3.5 a 1.95 ou mais. Kyrie confirmado e DAL atrás no 1º quarto: DAL ML a 1.75 ou mais."
+  },
+  {
+   "id": "nba-401910123",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T00:30:00Z",
+   "local": "Scotiabank Arena, Toronto",
+   "tv": "",
+   "casa": {
+    "sigla": "TOR",
+    "nome": "Toronto Raptors",
+    "cor": "#d91244",
+    "cor2": "#000000",
+    "campanha": "10-15 · 112.7 pts feitos, 111.9 sofridos",
+    "ult5": "LLWWL"
+   },
+   "fora": {
+    "sigla": "SA",
+    "nome": "San Antonio Spurs",
+    "cor": "#000000",
+    "cor2": "#c4ced4",
+    "campanha": "22-5 · 117.2 pts feitos, 107.0 sofridos",
+    "ult5": "WWLWW"
+   },
+   "prob": {
+    "casa": 0.281,
+    "fora": 0.719
+   },
+   "odds": {
+    "casa": 2.0,
+    "empate": null,
+    "fora": 1.84,
+    "linha": "SA -1.5",
+    "total": 218.5,
+    "over": 1.91,
+    "under": 1.91,
+    "abre": {
+     "casa": 2.04,
+     "fora": 1.81,
+     "linha": "SA -1.5",
+     "total": 219.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Kawhi Leonard",
+      "st": "Fora",
+      "l": "joelho",
+      "k": 1
+     },
+     {
+      "n": "Collin Murray-Boyles",
+      "st": "Dúvida",
+      "l": "canela"
+     },
+     {
+      "n": "Trayce Jackson-Davis",
+      "st": "Fora",
+      "l": "tornozelo"
+     }
+    ],
+    "fora": [
+     {
+      "n": "De'Aaron Fox",
+      "st": "Fora",
+      "l": "posterior da coxa",
+      "k": 1
+     },
+     {
+      "n": "Dylan Harper",
+      "st": "Dúvida",
+      "l": "tornozelo; a ESPN dá como fora",
+      "k": 1
+     },
+     {
+      "n": "Keldon Johnson",
+      "st": "Fora",
+      "l": "posterior da coxa"
+     },
+     {
+      "n": "Luke Kornet",
+      "st": "Fora",
+      "l": "motivo pessoal"
+     },
+     {
+      "n": "Jayden Quaintance",
+      "st": "Fora",
+      "l": "joelho"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "SA vence (ML) a 1.75 ou mais",
+    "porque": "O modelo da ESPN dá SA 71.9%, e a odd paga ~52%.",
+    "risco": "Wembanyama ficou fora na última segunda noite seguida, e SA perdeu.",
+    "texto": "Só entra com Wembanyama confirmado. Ele fez 39 ontem em Cleveland e o SA ainda não tinha enviado a lista de hoje. A odd atual é 1.84. TOR joga sem Kawhi Leonard."
+   },
+   "angulos": [
+    {
+     "m": "SA vence (ML)",
+     "min": 1.75,
+     "p": 0.6,
+     "pm": 0.521,
+     "porque": "SA venceu 8 dos 10 últimos e bateu o TOR por 120 a 109 no dia 2.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "SA over 110.5 pontos",
+     "min": 2.0,
+     "p": 0.533,
+     "pm": 0.482,
+     "porque": "SA fez 111+ em 3 dos 5 últimos. TOR sofre 111.9 por jogo.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 218.5 pontos",
+     "min": 1.95,
+     "p": 0.54,
+     "pm": 0.5,
+     "porque": "Jogos do TOR passaram de 225 em 4 dos 5 últimos; do SA, só 2/5 passaram de 218.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Wembanyama over 30.5 pontos",
+     "min": 1.95,
+     "p": 0.543,
+     "porque": "Média de 32.4 no ano e 38.0 nos 5 últimos.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "Wembanyama confirmado e SA ML a 1.75 ou mais: entra. Wembanyama fora: passa em tudo do SA."
+  },
+  {
+   "id": "nba-401910124",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T01:00:00Z",
+   "local": "United Center, Chicago",
+   "tv": "",
+   "casa": {
+    "sigla": "CHI",
+    "nome": "Chicago Bulls",
+    "cor": "#ce1141",
+    "cor2": "#000000",
+    "campanha": "10-15 · 114.5 pts feitos, 119.9 sofridos",
+    "ult5": "LWWLL"
+   },
+   "fora": {
+    "sigla": "UTA",
+    "nome": "Utah Jazz",
+    "cor": "#4e008e",
+    "cor2": "#79a3dc",
+    "campanha": "7-20 · 110.6 pts feitos, 115.9 sofridos",
+    "ult5": "LLWWL"
+   },
+   "prob": {
+    "casa": 0.504,
+    "fora": 0.496
+   },
+   "odds": {
+    "casa": 1.89,
+    "empate": null,
+    "fora": 1.94,
+    "linha": "CHI -1.5",
+    "total": 235.5,
+    "over": 1.89,
+    "under": 1.93,
+    "abre": {
+     "casa": 1.86,
+     "fora": 1.98,
+     "linha": "CHI -1.5",
+     "total": 236.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Caleb Wilson",
+      "st": "Fora",
+      "l": "mão",
+      "k": 1
+     },
+     {
+      "n": "Leonard Miller",
+      "st": "Dúvida",
+      "l": "doença"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Darryn Peterson",
+      "st": "Fora",
+      "l": "virilha",
+      "k": 1
+     },
+     {
+      "n": "Josh Green",
+      "st": "Fora",
+      "l": "tornozelo"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "CHI under 118.5 pontos a 1.90 ou mais",
+    "porque": "CHI fez 115 ou menos em 4 dos 5 últimos.",
+    "risco": "UTA sofreu 118+ em 4/5, e isso ajuda o ataque do CHI.",
+    "texto": "A gente projeta ~115 pontos pro CHI. O total é alto: 235.5, e a gente projeta ~231. UTA joga sem Darryn Peterson."
+   },
+   "angulos": [
+    {
+     "m": "CHI under 118.5 pontos",
+     "min": 1.9,
+     "p": 0.557,
+     "pm": 0.5,
+     "porque": "CHI fez 104, 91, 106, 115 e 120 nos 5 últimos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Under 235.5 pontos",
+     "min": 1.95,
+     "p": 0.54,
+     "pm": 0.496,
+     "porque": "Jogos do CHI ficaram abaixo de 223 em 4/5. Os do UTA passaram de 235 em 3/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "UTA +1.5",
+     "min": 2.0,
+     "p": 0.528,
+     "pm": 0.516,
+     "porque": "Jogo igual: o modelo da ESPN dá CHI 50.4%.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "CHI com menos de 28 no 1º quarto: segura o under. Acima de 34: sai."
+  },
+  {
+   "id": "nba-401910125",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T01:00:00Z",
+   "local": "FedExForum, Memphis",
+   "tv": "",
+   "casa": {
+    "sigla": "MEM",
+    "nome": "Memphis Grizzlies",
+    "cor": "#5d76a9",
+    "cor2": "#12173f",
+    "campanha": "18-9 · 116.3 pts feitos, 109.0 sofridos",
+    "ult5": "WWLWL"
+   },
+   "fora": {
+    "sigla": "MIA",
+    "nome": "Miami Heat",
+    "cor": "#98002e",
+    "cor2": "#000000",
+    "campanha": "17-8 · 119.0 pts feitos, 116.5 sofridos",
+    "ult5": "WWWLW"
+   },
+   "prob": {
+    "casa": 0.503,
+    "fora": 0.497
+   },
+   "odds": {
+    "casa": 2.09,
+    "empate": null,
+    "fora": 1.78,
+    "linha": "MIA -2.5",
+    "total": 227.5,
+    "over": 1.9,
+    "under": 1.92,
+    "abre": {
+     "casa": 2.06,
+     "fora": 1.79,
+     "linha": "MIA -1.5",
+     "total": 230.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Ty Jerome",
+      "st": "Fora",
+      "l": "posterior da coxa; 21.9 pts",
+      "k": 1
+     },
+     {
+      "n": "Cameron Boozer",
+      "st": "Fora",
+      "l": "tornozelo",
+      "k": 1
+     },
+     {
+      "n": "Karim Lopez",
+      "st": "Fora",
+      "l": "posterior da coxa"
+     },
+     {
+      "n": "GG Jackson",
+      "st": "Fora",
+      "l": "pé"
+     },
+     {
+      "n": "Richie Saunders",
+      "st": "Fora",
+      "l": "joelho"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Nikola Jovic",
+      "st": "Dúvida",
+      "l": "cotovelo"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "passar",
+    "veredito": "Sem vantagem clara",
+    "porque": "A projeção dá ~228 pontos, igual ao total da casa.",
+    "risco": "MEM segue sem Ty Jerome e Cameron Boozer.",
+    "texto": "O total caiu de 230.5 pra 227.5. O modelo da ESPN dá jogo igual, e MIA é favorito na odd. MEM +2.5 só interessa a 1.95 ou mais: hoje paga 1.86."
+   },
+   "angulos": [
+    {
+     "m": "MEM +2.5",
+     "min": 1.95,
+     "p": 0.542,
+     "pm": 0.513,
+     "porque": "O modelo da ESPN dá MEM 50.3%. MEM venceu 3 dos 5 últimos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "MEM over 112.5 pontos",
+     "min": 2.0,
+     "p": 0.524,
+     "pm": 0.5,
+     "porque": "MEM fez 135+ nos 2 últimos, mas 102 ou menos nos 3 anteriores.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "MIA under 115.5 pontos",
+     "min": 1.95,
+     "p": 0.54,
+     "pm": 0.518,
+     "porque": "MEM sofre 109.0 por jogo. MIA fez 125+ em 3/5.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "MIA abrindo 8+ no 1º quarto: olha MEM +8.5 ou mais a 1.90. MEM na frente no intervalo: segura o +2.5."
+  },
+  {
+   "id": "nba-401910126",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T01:00:00Z",
+   "local": "Smoothie King Center, Nova Orleans",
+   "tv": "",
+   "casa": {
+    "sigla": "NO",
+    "nome": "New Orleans Pelicans",
+    "cor": "#0a2240",
+    "cor2": "#b4975a",
+    "campanha": "8-19 · 114.3 pts feitos, 120.0 sofridos",
+    "ult5": "LWLLL"
+   },
+   "fora": {
+    "sigla": "NY",
+    "nome": "New York Knicks",
+    "cor": "#1d428a",
+    "cor2": "#f58426",
+    "campanha": "14-12 · 109.3 pts feitos, 106.3 sofridos",
+    "ult5": "WLWLL"
+   },
+   "prob": {
+    "casa": 0.25,
+    "fora": 0.75
+   },
+   "odds": {
+    "casa": 2.99,
+    "empate": null,
+    "fora": 1.41,
+    "linha": "NY -6.5",
+    "total": 222.5,
+    "over": 1.87,
+    "under": 1.95,
+    "abre": {
+     "casa": 2.99,
+     "fora": 1.41,
+     "linha": "NY -6.5",
+     "total": 220.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Bennedict Mathurin",
+      "st": "Fora",
+      "l": "pé"
+     },
+     {
+      "n": "Karlo Matkovic",
+      "st": "Fora",
+      "l": "tendão de Aquiles"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Miles McBride",
+      "st": "Fora",
+      "l": "virilha"
+     },
+     {
+      "n": "Mohamed Diawara",
+      "st": "Fora",
+      "l": "panturrilha"
+     },
+     {
+      "n": "Jordan Clarkson",
+      "st": "Fora",
+      "l": "pé"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "entrar",
+    "veredito": "Zion 21+ pontos a 1.90 ou mais",
+    "porque": "Zion tem média de 23.2 e não aparece na lista de desfalques.",
+    "risco": "NY defende bem: sofre 106.3 pontos por jogo.",
+    "texto": "A DraftKings pagava 1.97 hoje cedo. A gente estima chance ~55%, e a odd paga ~49%. O total subiu de 220.5 pra 222.5, o que ajuda os pontos dele."
+   },
+   "angulos": [
+    {
+     "m": "Zion Williamson 21+ pontos",
+     "min": 1.9,
+     "p": 0.551,
+     "pm": 0.486,
+     "porque": "Média de 23.2 no ano, 2 pontos acima da linha.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "NO over 108.5 pontos",
+     "min": 2.0,
+     "p": 0.531,
+     "pm": 0.482,
+     "porque": "NO fez 116+ em 4 dos 5 últimos. NY sofre 106.3 por jogo.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "NY vence (ML)",
+     "min": 1.5,
+     "p": 0.707,
+     "pm": 0.679,
+     "porque": "O modelo da ESPN dá NY 75%. NO está 4-10 em casa.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 222.5 pontos",
+     "min": 2.0,
+     "p": 0.531,
+     "pm": 0.511,
+     "porque": "Jogos do NO passaram de 231 em 4/5; do NY, só 1/5 passou de 222.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "Zion com 10+ no intervalo: segura. Zion com 3 faltas no 1º tempo ou NY abrindo 20+: sai."
+  },
+  {
+   "id": "nba-401910127",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T01:00:00Z",
+   "local": "Paycom Center, Oklahoma City",
+   "tv": "",
+   "casa": {
+    "sigla": "OKC",
+    "nome": "Oklahoma City Thunder",
+    "cor": "#007ac1",
+    "cor2": "#ef3b24",
+    "campanha": "13-12 · 113.2 pts feitos, 110.7 sofridos",
+    "ult5": "WWLLW"
+   },
+   "fora": {
+    "sigla": "SAC",
+    "nome": "Sacramento Kings",
+    "cor": "#5a2d81",
+    "cor2": "#6a7a82",
+    "campanha": "3-21 · 106.3 pts feitos, 118.6 sofridos",
+    "ult5": "LWLLL"
+   },
+   "prob": {
+    "casa": 0.902,
+    "fora": 0.098
+   },
+   "odds": {
+    "casa": 1.14,
+    "empate": null,
+    "fora": 6.03,
+    "linha": "OKC -13.5",
+    "total": 224.5,
+    "over": 1.87,
+    "under": 1.95,
+    "abre": {
+     "casa": 1.1,
+     "fora": 7.4,
+     "linha": "OKC -14.5",
+     "total": 225.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Isaiah Hartenstein",
+      "st": "Dúvida",
+      "l": "costas; 11.1 rebotes",
+      "k": 1
+     },
+     {
+      "n": "Jalen Williams",
+      "st": "Fora",
+      "l": "perna",
+      "k": 1
+     },
+     {
+      "n": "Chet Holmgren",
+      "st": "Fora",
+      "l": "joelho",
+      "k": 1
+     },
+     {
+      "n": "Cason Wallace",
+      "st": "Fora",
+      "l": "ombro (cirurgia)"
+     },
+     {
+      "n": "Thomas Sorber",
+      "st": "Fora",
+      "l": "joelho"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Keegan Murray",
+      "st": "Dúvida",
+      "l": "tornozelo",
+      "k": 1
+     },
+     {
+      "n": "Ben Simmons",
+      "st": "Fora",
+      "l": "tendão de Aquiles"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "OKC under 119.5 pontos a 1.85 ou mais",
+    "porque": "OKC fez 116 ou menos em 4/5; SAC sofreu 116 ou menos em 4/5.",
+    "risco": "OKC fez 125 no SAC em novembro.",
+    "texto": "A gente projeta ~115 pontos pro OKC. Jalen Williams e Chet Holmgren seguem fora. Vantagem grande no fim também costuma tirar o Shai do jogo."
+   },
+   "angulos": [
+    {
+     "m": "OKC under 119.5 pontos",
+     "min": 1.85,
+     "p": 0.572,
+     "pm": 0.518,
+     "porque": "OKC fez 109, 111, 113, 123 e 116 nos 5 últimos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "SAC over 105.5 pontos",
+     "min": 1.95,
+     "p": 0.538,
+     "pm": 0.5,
+     "porque": "OKC sofreu 110+ em 3/5. Mas SAC passou de 105.5 em só 2/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "OKC -13.5",
+     "min": 2.0,
+     "p": 0.533,
+     "pm": 0.511,
+     "porque": "O modelo da ESPN dá OKC 90.2%. SAC está 1-8 fora de casa.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "OKC com menos de 60 no intervalo: segura o under. Acima de 66: sai."
+  },
+  {
+   "id": "nba-401910128",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T01:30:00Z",
+   "local": "Toyota Center, Houston",
+   "tv": "",
+   "casa": {
+    "sigla": "HOU",
+    "nome": "Houston Rockets",
+    "cor": "#ce0e2d",
+    "cor2": "#000000",
+    "campanha": "19-7 · 117.8 pts feitos, 109.7 sofridos",
+    "ult5": "LLWWW"
+   },
+   "fora": {
+    "sigla": "MIL",
+    "nome": "Milwaukee Bucks",
+    "cor": "#00471b",
+    "cor2": "#eee1c6",
+    "campanha": "5-22 · 110.0 pts feitos, 120.6 sofridos",
+    "ult5": "LLLLW"
+   },
+   "prob": {
+    "casa": 0.893,
+    "fora": 0.107
+   },
+   "odds": {
+    "casa": 1.11,
+    "empate": null,
+    "fora": 7.2,
+    "linha": "HOU -14.5",
+    "total": 228.5,
+    "over": 1.91,
+    "under": 1.91,
+    "abre": {
+     "casa": 1.1,
+     "fora": 7.4,
+     "linha": "HOU -15.5",
+     "total": 229.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Alperen Sengun",
+      "st": "Dúvida",
+      "l": "doença; 22.4 pts",
+      "k": 1
+     }
+    ],
+    "fora": [
+     {
+      "n": "Myles Turner",
+      "st": "Fora",
+      "l": "joelho",
+      "k": 1
+     },
+     {
+      "n": "Kyle Kuzma",
+      "st": "Provável",
+      "l": "virilha",
+      "k": 1
+     },
+     {
+      "n": "Jaime Jaquez Jr.",
+      "st": "Fora",
+      "l": "tornozelo"
+     },
+     {
+      "n": "Nate Ament",
+      "st": "Dúvida",
+      "l": "costas"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "MIL over 107.5 pontos a 1.95 ou mais",
+    "porque": "HOU sofreu 110+ nos 5 últimos jogos.",
+    "risco": "MIL fez só 103 e 104 nos 2 últimos.",
+    "texto": "A odd do jogo projeta ~107 pontos pro MIL; a gente projeta ~110. Alperen Sengun é dúvida no HOU. No jogo de outubro, MIL fez só 100."
+   },
+   "angulos": [
+    {
+     "m": "MIL over 107.5 pontos",
+     "min": 1.95,
+     "p": 0.534,
+     "pm": 0.482,
+     "porque": "HOU sofreu 110+ nos 5 últimos. MIL fez 109+ em 3/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "HOU under 121.5 pontos",
+     "min": 2.0,
+     "p": 0.524,
+     "pm": 0.5,
+     "porque": "HOU fez 121 ou menos em 4 dos 5 últimos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 228.5 pontos",
+     "min": 2.05,
+     "p": 0.517,
+     "pm": 0.5,
+     "porque": "Jogos do MIL passaram de 238 em 3/5; do HOU, em 3/5 passaram de 230.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "Sengun fora: melhora o under do HOU. MIL com 27+ no 1º quarto: segura o over de pontos do MIL."
+  },
+  {
+   "id": "nba-401910129",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-17T02:30:00Z",
+   "local": "Target Center, Minneapolis",
+   "tv": "ESPN",
+   "casa": {
+    "sigla": "MIN",
+    "nome": "Minnesota Timberwolves",
+    "cor": "#266092",
+    "cor2": "#79bc43",
+    "campanha": "20-7 · 116.0 pts feitos, 107.2 sofridos",
+    "ult5": "WWLWW"
+   },
+   "fora": {
+    "sigla": "LAL",
+    "nome": "Los Angeles Lakers",
+    "cor": "#552583",
+    "cor2": "#fdb927",
+    "campanha": "19-6 · 117.2 pts feitos, 111.7 sofridos",
+    "ult5": "WLWWL"
+   },
+   "prob": {
+    "casa": 0.709,
+    "fora": 0.291
+   },
+   "odds": {
+    "casa": 1.68,
+    "empate": null,
+    "fora": 2.24,
+    "linha": "MIN -3.5",
+    "total": 224.5,
+    "over": 1.95,
+    "under": 1.87,
+    "abre": {
+     "casa": 1.79,
+     "fora": 2.08,
+     "linha": "MIN -2.5",
+     "total": 223.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Anthony Edwards",
+      "st": "Fora",
+      "l": "joelho (cirurgia)",
+      "k": 1
+     },
+     {
+      "n": "Donte DiVincenzo",
+      "st": "Fora",
+      "l": "tendão de Aquiles",
+      "k": 1
+     },
+     {
+      "n": "Jaylen Clark",
+      "st": "Dúvida",
+      "l": "posterior da coxa"
+     },
+     {
+      "n": "Terrence Shannon Jr.",
+      "st": "Dúvida",
+      "l": "punho"
+     },
+     {
+      "n": "Joan Beringer",
+      "st": "Dúvida",
+      "l": "joelho"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Luka Doncic",
+      "st": "Dúvida",
+      "l": "panturrilha; 35.9 pts",
+      "k": 1
+     },
+     {
+      "n": "Bronny James",
+      "st": "Fora",
+      "l": "doença"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "MIN vence (ML) a 1.70 ou mais",
+    "porque": "O modelo da ESPN dá MIN 70.9%, e a odd paga ~57%.",
+    "risco": "Luka Doncic é dúvida; em quadra, o LAL cresce muito.",
+    "texto": "A odd do MIN caiu de 1.79 pra 1.68, um pouco abaixo da mínima. Doncic perdeu os 2 últimos jogos. Espera a confirmação dele antes de entrar."
+   },
+   "angulos": [
+    {
+     "m": "MIN vence (ML)",
+     "min": 1.7,
+     "p": 0.626,
+     "pm": 0.571,
+     "porque": "MIN venceu 8 dos 10 últimos, mesmo sem Anthony Edwards.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Ayo Dosunmu over 16.5 pontos",
+     "min": 1.9,
+     "p": 0.56,
+     "pm": 0.51,
+     "porque": "Média de 18.2 no ano. Fez 18+ nos 3 últimos jogos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 224.5 pontos",
+     "min": 2.0,
+     "p": 0.526,
+     "pm": 0.489,
+     "porque": "Jogos do MIN passaram de 224 em 3/5; do LAL, também em 3/5.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "Doncic fora e MIN ML a 1.70 ou mais: entra. Doncic em quadra: só o Dosunmu, a 1.90 ou mais."
+  },
+  {
+   "id": "nba-401910130",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-18T00:00:00Z",
+   "local": "Gainbridge Fieldhouse, Indianápolis",
+   "tv": "",
+   "casa": {
+    "sigla": "IND",
+    "nome": "Indiana Pacers",
+    "cor": "#0c2340",
+    "cor2": "#ffd520",
+    "campanha": "10-15 · 113.3 pts feitos, 114.1 sofridos",
+    "ult5": "WLWWW"
+   },
+   "fora": {
+    "sigla": "POR",
+    "nome": "Portland Trail Blazers",
+    "cor": "#e03a3e",
+    "cor2": "#000000",
+    "campanha": "15-11 · 113.8 pts feitos, 110.9 sofridos",
+    "ult5": "LLLLW"
+   },
+   "prob": {
+    "casa": 0.499,
+    "fora": 0.501
+   },
+   "odds": {
+    "casa": null,
+    "empate": null,
+    "fora": null,
+    "linha": "",
+    "total": null,
+    "over": null,
+    "under": null,
+    "abre": {},
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Tyrese Haliburton",
+      "st": "Dúvida",
+      "l": "panturrilha",
+      "k": 1
+     },
+     {
+      "n": "Johnny Furphy",
+      "st": "Fora",
+      "l": "joelho"
+     },
+     {
+      "n": "Quenton Jackson",
+      "st": "Fora",
+      "l": "pé"
+     },
+     {
+      "n": "Ben Sheppard",
+      "st": "Fora",
+      "l": "joelho"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Damian Lillard",
+      "st": "Fora",
+      "l": "panturrilha",
+      "k": 1
+     },
+     {
+      "n": "Jrue Holiday",
+      "st": "Fora",
+      "l": "ombro",
+      "k": 1
+     },
+     {
+      "n": "Yang Hansen",
+      "st": "Fora",
+      "l": "tornozelo"
+     },
+     {
+      "n": "Vit Krejci",
+      "st": "Fora",
+      "l": "tornozelo"
+     },
+     {
+      "n": "Shaedon Sharpe",
+      "st": "Fora",
+      "l": "joelho (cirurgia)"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "Over 221.5 pontos a 1.95 ou mais",
+    "porque": "Os jogos dos dois times passaram de 221 em 4/5.",
+    "risco": "IND joga hoje contra o GS: segunda noite seguida.",
+    "texto": "Ainda sem odds. A gente projeta ~227 pontos. POR vem de 4 derrotas seguidas, sem Damian Lillard e Jrue Holiday."
+   },
+   "angulos": [
+    {
+     "m": "Over 221.5 pontos",
+     "min": 1.95,
+     "p": 0.545,
+     "porque": "Passou de 221 em 4/5 do IND e em 4/5 do POR.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "1º quarto com 57+ pontos: segura o over. Abaixo de 48: sai."
+  },
+  {
+   "id": "nba-401910131",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-18T00:00:00Z",
+   "local": "Xfinity Mobile Arena, Filadélfia",
+   "tv": "NBA TV",
+   "casa": {
+    "sigla": "PHI",
+    "nome": "Philadelphia 76ers",
+    "cor": "#1d428a",
+    "cor2": "#e01234",
+    "campanha": "18-9 · 111.3 pts feitos, 112.3 sofridos",
+    "ult5": "LLLLW"
+   },
+   "fora": {
+    "sigla": "DAL",
+    "nome": "Dallas Mavericks",
+    "cor": "#0064b1",
+    "cor2": "#bbc4ca",
+    "campanha": "14-10 · 113.0 pts feitos, 111.6 sofridos",
+    "ult5": "WWLLL"
+   },
+   "prob": {
+    "casa": 0.692,
+    "fora": 0.308
+   },
+   "odds": {
+    "casa": null,
+    "empate": null,
+    "fora": null,
+    "linha": "",
+    "total": null,
+    "over": null,
+    "under": null,
+    "abre": {},
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Jaylen Brown",
+      "st": "Fora",
+      "l": "posterior da coxa; mira voltar nesse jogo",
+      "k": 1
+     },
+     {
+      "n": "Dean Wade",
+      "st": "Fora",
+      "l": "posterior da coxa"
+     },
+     {
+      "n": "Ariel Hukporti",
+      "st": "Fora",
+      "l": "tendão de Aquiles"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Kyrie Irving",
+      "st": "Dúvida",
+      "l": "polegar",
+      "k": 1
+     },
+     {
+      "n": "P.J. Washington",
+      "st": "Dúvida",
+      "l": "dedo",
+      "k": 1
+     },
+     {
+      "n": "Dereck Lively II",
+      "st": "Fora",
+      "l": "pé (cirurgia)",
+      "k": 1
+     },
+     {
+      "n": "Sergio de Larrea",
+      "st": "Fora",
+      "l": "joelho"
+     },
+     {
+      "n": "Jett Howard",
+      "st": "Dúvida",
+      "l": "joelho"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "PHI vence (ML) a 1.55 ou mais",
+    "porque": "O modelo da ESPN dá PHI 69.2%, e DAL joga hoje no Brooklyn.",
+    "risco": "PHI perdeu 4 seguidas, as 2 últimas por 18 e 32.",
+    "texto": "Ainda sem odds. Jaylen Brown mira voltar nesse jogo. DAL chega na segunda noite seguida. Espera a lista de amanhã."
+   },
+   "angulos": [
+    {
+     "m": "PHI vence (ML)",
+     "min": 1.55,
+     "p": 0.692,
+     "porque": "O modelo da ESPN dá PHI 69.2%. PHI está 10-5 em casa.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "Jaylen Brown confirmado e PHI ML na mínima: entra. Brown fora: passa."
+  },
+  {
+   "id": "nfl-401873124",
+   "esporte": "nfl",
+   "liga": "NFL",
+   "torneio": "Semana 15 · Thursday Night",
+   "inicio": "2026-12-18T01:15:00Z",
+   "local": "SoFi Stadium, Inglewood",
+   "tv": "Prime Video",
+   "casa": {
+    "sigla": "LAC",
+    "nome": "Los Angeles Chargers",
+    "cor": "#0080c6",
+    "cor2": "#ffc20e",
+    "campanha": "2-11 · 17.8 pts feitos, 26.1 sofridos",
+    "ult5": "WLLLW"
+   },
+   "fora": {
+    "sigla": "SF",
+    "nome": "San Francisco 49ers",
+    "cor": "#aa0000",
+    "cor2": "#b3995d",
+    "campanha": "12-1 · 30.5 pts feitos, 19.8 sofridos",
+    "ult5": "WWWWW"
+   },
+   "prob": {
+    "casa": 0.139,
+    "fora": 0.861
+   },
+   "odds": {
+    "casa": 5.41,
+    "empate": null,
+    "fora": 1.17,
+    "linha": "SF -10.5",
+    "total": 50.5,
+    "over": 1.92,
+    "under": 1.91,
+    "abre": {
+     "casa": 1.7,
+     "fora": 2.2,
+     "linha": "LAC -2.5",
+     "total": 47.5
+    },
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Derwin James Jr.",
+      "st": "Dúvida",
+      "l": "coxa; tenta voltar da reserva",
+      "k": 1
+     },
+     {
+      "n": "Rashawn Slater",
+      "st": "Fora",
+      "l": "tornozelo (cirurgia)",
+      "k": 1
+     },
+     {
+      "n": "Kimani Vidal",
+      "st": "Dúvida",
+      "l": "joelho; deve ficar fora"
+     },
+     {
+      "n": "Daiyan Henley",
+      "st": "Dúvida",
+      "l": "joelho",
+      "k": 1
+     },
+     {
+      "n": "David Njoku",
+      "st": "Dúvida",
+      "l": "ombro",
+      "k": 1
+     },
+     {
+      "n": "Tre' Harris",
+      "st": "Dúvida",
+      "l": "costas"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Mike Evans",
+      "st": "Dúvida",
+      "l": "tendão de Aquiles",
+      "k": 1
+     },
+     {
+      "n": "Deebo Samuel Sr.",
+      "st": "Dúvida",
+      "l": "ombro",
+      "k": 1
+     },
+     {
+      "n": "Deommodore Lenoir",
+      "st": "Dúvida",
+      "l": "joelho",
+      "k": 1
+     },
+     {
+      "n": "Mac Jones",
+      "st": "Dúvida",
+      "l": "tornozelo"
+     },
+     {
+      "n": "De'Zhaun Stribling",
+      "st": "Fora",
+      "l": "tornozelo (cirurgia)"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "SF -10.5 a 1.95 ou mais",
+    "porque": "O modelo da ESPN dá SF 86.1%, o que sugere vitória por ~14.",
+    "risco": "Mike Evans, Deebo Samuel e Deommodore Lenoir são dúvida no SF.",
+    "texto": "SF -10.5 paga 1.92 hoje, um pouco abaixo da mínima. O handicap caiu de -12.5 pra -10.5 na semana, e o total subiu de 47.5 pra 50.5. A lista final sai mais perto do jogo."
+   },
+   "angulos": [
+    {
+     "m": "SF -10.5",
+     "min": 1.95,
+     "p": 0.543,
+     "pm": 0.499,
+     "porque": "SF venceu por 10+ em 3 dos 5 últimos. LAC perdeu por 8 ou menos em 2/5.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Under 50.5 pontos",
+     "min": 1.95,
+     "p": 0.537,
+     "pm": 0.501,
+     "porque": "Projeção de ~48. Jogos do LAC ficaram em 45 ou menos em 3/5.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "SF atrás ou empatado no 1º quarto: olha SF ML ou handicap menor a 1.90 ou mais. Evans e Deebo fora: passa o -10.5."
+  },
+  {
+   "id": "nba-401910132",
+   "esporte": "nba",
+   "liga": "NBA",
+   "torneio": "Temporada regular",
+   "inicio": "2026-12-18T02:00:00Z",
+   "local": "Ball Arena, Denver",
+   "tv": "",
+   "casa": {
+    "sigla": "DEN",
+    "nome": "Denver Nuggets",
+    "cor": "#0e2240",
+    "cor2": "#fec524",
+    "campanha": "14-10 · 115.5 pts feitos, 115.9 sofridos",
+    "ult5": "WWLWL"
+   },
+   "fora": {
+    "sigla": "ATL",
+    "nome": "Atlanta Hawks",
+    "cor": "#c8102e",
+    "cor2": "#fdb927",
+    "campanha": "15-10 · 114.1 pts feitos, 112.2 sofridos",
+    "ult5": "LWLWL"
+   },
+   "prob": {
+    "casa": 0.568,
+    "fora": 0.432
+   },
+   "odds": {
+    "casa": null,
+    "empate": null,
+    "fora": null,
+    "linha": "",
+    "total": null,
+    "over": null,
+    "under": null,
+    "abre": {},
+    "casaApostas": "DraftKings"
+   },
+   "lesoes": {
+    "casa": [
+     {
+      "n": "Spencer Jones",
+      "st": "Fora",
+      "l": "polegar"
+     }
+    ],
+    "fora": [
+     {
+      "n": "Jalen Johnson",
+      "st": "Fora",
+      "l": "tornozelo; 8.9 rebotes",
+      "k": 1
+     },
+     {
+      "n": "CJ McCollum",
+      "st": "Fora",
+      "l": "panturrilha",
+      "k": 1
+     },
+     {
+      "n": "Mouhamed Gueye",
+      "st": "Fora",
+      "l": "pé"
+     },
+     {
+      "n": "Asa Newell",
+      "st": "Fora",
+      "l": "dedo do pé"
+     },
+     {
+      "n": "Henri Veesaar",
+      "st": "Fora",
+      "l": "joelho"
+     }
+    ]
+   },
+   "leitura": {
+    "rotulo": "Parcial",
+    "acao": "aguardar",
+    "veredito": "DEN vence (ML) a 1.85 ou mais",
+    "porque": "ATL joga sem Jalen Johnson e CJ McCollum.",
+    "risco": "DEN sofre 115.9 por jogo e levou 142 do GS.",
+    "texto": "Ainda sem odds. O modelo da ESPN dá DEN 56.8%. DEN fez 137 e 120 nos 2 últimos, os dois com vitória."
+   },
+   "angulos": [
+    {
+     "m": "DEN vence (ML)",
+     "min": 1.85,
+     "p": 0.568,
+     "porque": "O modelo da ESPN dá DEN 56.8%. DEN venceu os 2 últimos.",
+     "rotulo": "Parcial"
+    },
+    {
+     "m": "Over 225.5 pontos",
+     "min": 1.95,
+     "p": 0.54,
+     "porque": "Passou de 225 em 3/5 do DEN e em 3/5 do ATL.",
+     "rotulo": "Parcial"
+    }
+   ],
+   "live": "DEN ML na mínima e Jokic confirmado: entra. 1º quarto com 58+ pontos: segura o over."
+  }
+ ]
+}
