@@ -74,6 +74,9 @@ svg.i{width:20px;height:20px;flex:none;stroke-width:1.9}
 .grow{flex:1;min-width:0}
 .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* evita o "pulo" ao abrir: só aparece depois de medido e preenchido */
+#app:not(.ready) :is(.drawer,.map-ctrls,.top-row,.catbar){visibility:hidden}
+
 /* ---------- Tab bar ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;height:var(--tab-h);padding-bottom:var(--safe-b);z-index:40;
   display:flex;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
@@ -795,7 +798,7 @@ return maplibregl$1;
 const CONFIG = {
   APP_ID: 'nossa-familia-viagens',
   SCHEMA: 1,
-  APP_VERSION: '1.3.0',
+  APP_VERSION: '1.3.1',
   RESEARCH_DATE: '2026-12-16',
   // Biblioteca do mapa: vai embutida neste arquivo; os CDNs abaixo só são usados se ela faltar
   MAPLIBRE: {
@@ -4960,7 +4963,7 @@ const Explore = (() => {
     bindActions(); bindDrawer(); renderTop(); renderCats();
     $('#ctrl-compass').innerHTML = `<svg id="compass-needle" class="compass-needle" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2.5l4 10.5h-8z" fill="#E5484D"/><path d="M13 23.5l-4-10.5h8z" fill="#B8C1CB"/><circle cx="13" cy="13" r="1.8" fill="#fff" stroke="#1B2A3A" stroke-width=".8"/><text x="13" y="8.6" text-anchor="middle" font-size="0" fill="#fff">N</text></svg>`;
     $('#ctrl-layers').innerHTML = icon('layers'); $('#ctrl-home').innerHTML = icon('house'); $('#ctrl-locate').innerHTML = icon('locate'); $('#ctrl-spin').innerHTML = icon('rotate-3d');
-    measure(); snap('half', false); render();
+    measure(); snap('half', false); render(); $('#app').classList.add('ready');
     const ok = await MapView.init({ onSelect: (id, from) => { if (id) openPlace(id, from); else if (from === 'map' && mode === 'detail') { /* mantém detalhe; toque no mapa só fecha seleção visual */ } }, onHome: () => lodgingInfo() });
     if (ok) {
       MapView.map.once('load', () => { syncMap(); MapView.setHome(); loadIso(); });
