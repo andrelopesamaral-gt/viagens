@@ -4786,9 +4786,9 @@ const Explore = (() => {
     const t = Model.trip(); const L = t.lodging;
     const q0 = opts.q != null ? opts.q : (L.address || '').replace(/ \(endereço aproximado — OSM\)$/, ''); const name0 = L.name || '';
     const body = `${first ? `<p class="t-sub" style="margin:0 0 14px">Para calcular distâncias reais, precisamos da localização exata do prédio. Enquanto isso, usamos um ponto <b>provisório</b> no centro da Praia do Morro.</p>` : ''}
-      <div class="t-meta" style="margin:4px 2px 8px">1 · Pesquisar o endereço</div>
-      <div class="row"><input class="input" id="ls-q" placeholder="Ex.: Avenida Oceânica, 1500" value="${esc(q0)}" enterkeyhint="search" autocomplete="street-address"><button class="btn btn-primary" id="ls-go" style="flex:none" aria-label="Pesquisar">${icon('search')}</button></div>
-      <div class="small-print" style="margin:6px 2px 0">Pode colar o endereço da reserva (com apto, bloco, CEP) ou as coordenadas do Google Maps.</div>
+      <div class="t-meta" style="margin:4px 2px 8px">1 · Pesquisar o nome do prédio ou o endereço</div>
+      <div class="row"><input class="input" id="ls-q" placeholder="Ex.: Residencial Sol e Mar ou Av. Oceânica, 1500" value="${esc(q0)}" enterkeyhint="search" autocomplete="street-address"><button class="btn btn-primary" id="ls-go" style="flex:none" aria-label="Pesquisar">${icon('search')}</button></div>
+      <div class="small-print" style="margin:6px 2px 0">Pode digitar só o nome do residencial, colar o endereço da reserva (com apto, bloco, CEP) ou as coordenadas do Google Maps.</div>
       <div id="ls-res" style="margin-top:10px"></div>
       <div class="t-meta" style="margin:18px 2px 8px">2 · Inserir manualmente</div>
       <label class="field"><span>Nome do prédio (opcional)</span><input class="input" id="ls-name" maxlength="80" value="${esc(L.name || '')}" placeholder="Ex.: Edifício ..."></label>
